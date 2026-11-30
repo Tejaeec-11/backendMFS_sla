@@ -16,7 +16,7 @@ const SaveDatas = () => {
 
 return (
     <>
-     <input type="text" ref={formRef} className='border' /> <span></span>
+     <input type="text" ref={formRef} className='border' /> <span></span>{/*ex sheet useref used autosave witout buttononly empty box type sav agum */}
      <button  onClick={handleClick} className='border'>Save Datas</button>
      <div>{/*mysheet local storage store panna ceate panna ans daiatas.map ui show pann acreate panna  */}
        {datas.map((e,i)=>(

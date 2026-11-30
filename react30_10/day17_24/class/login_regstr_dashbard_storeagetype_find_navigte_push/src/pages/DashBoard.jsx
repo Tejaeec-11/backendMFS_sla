@@ -8,8 +8,8 @@ const DashBoard = () => {
   const getData = ()=>{
     const getDatas = JSON.parse(localStorage.getItem("isActive"))
     if(!getDatas){
-      alert("Your Not A Valid User")
-      naviogate("/")
+      alert("Your Not A Valid User")//vara browser pona 
+      naviogate("/")//epdi varum login pannunu
       return
     }
     setUserDatas(getDatas)

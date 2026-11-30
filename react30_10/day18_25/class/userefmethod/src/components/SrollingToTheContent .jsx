@@ -9,13 +9,13 @@ const skillsRef = useRef(null)
 
 //saves input on blur and hides/shows a box.
 const handleClick = (datas) => {
-datas.current.scrollIntoView({
+datas.current.scrollIntoView({//****line this three */
 behavior: "smooth",
 block: "start"
 })
 }
 
-const handleTop = () => {
+const handleTop = () => {//***line move top click panna home pogam atha 1st  */
 homeRef.current.scrollIntoView({
 behavior: "smooth",
 block: "start"

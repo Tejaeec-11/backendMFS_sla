@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import Scaleton from "./components/Scaleton";
 
-const App = () => {
+const App = () => {//see aray methodused in this for each button 
  
 const [showDatas,setShowDatas] = useState([])
-const [loading,setLoading] = useState(true)
+const [loading,setLoading] = useState(true)//step1 loading
 const [sort,setSort] = useState("")
 const [search,setSearch] = useState("")
 const [cat,setCat] = useState("")
 
-  const fetchProduct = async() => {
+  const fetchProduct = async() => {//step 1 loading product show 
    try {
-      const res = await fetch("https://dummyjson.com/products?limit=6");
-      const getDatas = await res.json()
+      const res = await fetch("https://dummyjson.com/products?limit=6");//step1 api call 
+      const getDatas = await res.json()//aprm try cstch important 
       setShowDatas(getDatas.products)
       setTimeout(()=>{
         setLoading(false)
-      },5000)
+      },2000)//step 2 loading aguthu but grey colour irukanum
       } 
       catch (error) {
       console.log('Error',error);
@@ -27,6 +27,7 @@ const [cat,setCat] = useState("")
    },[])
    let copy = [...showDatas]
   
+   //price button1
    const handleChange = (e)=>{
    setSort(e.target.value)
    }
@@ -38,7 +39,7 @@ const [cat,setCat] = useState("")
    copy = copy.sort((a,b)=>b.price-a.price)
    console.log(copy);
    }
-  
+  //serach product name button4
    const handleSearch = (e) => {
    setSearch(e.target.value)
    };
@@ -48,42 +49,51 @@ const [cat,setCat] = useState("")
   const duplicateremove = [...new Set(showDatas.map((e,i)=>e.category))] 
   //console.log(duplicateremove);
   
-  
+  //catorgary button3
   const handleCat = (e)=>{
   setCat(e.target.value)
   }
   if(cat){
     copy = copy.filter((e,i)=>e.category==cat)
   }
-
+   //handle price button2
   const handlePrice = (pricebyten)=>{
   copy = copy.filter((e,i)=>Number(e.price)>pricebyten)
    setShowDatas(copy)
    }
-
+  //total button5
   const handleTotal = ()=>{
   let copys = [...showDatas]
-  copys.reduce((a,c)=>{a+c.price},0)
-  console.log(copys);
+  const total =  copys.reduce((a,c)=>a+c.price,0)
+  console.log(total);
   }
 
   return (
     <>
     <div>
+       {/*price slect button1 */}
       <select onChange={handleChange}>
         <option value="">Select One..</option>
         <option value="high">Low to High</option>
         <option value="low">High to Low</option>
       </select>
+       {/*product>10 button2 */}
       <button onClick={()=>handlePrice(10)}>Above 10</button>
+       {/*catogary button3 */}
       <select onChange={handleCat}>
         <option value="">Select One..</option>
         {duplicateremove.map((e,i)=>(
           <option value={e} key={e}>{e}</option>
         ))}
       </select>
+       {/*name product serach button4 */}
       <input type="text" placeholder="Serach by name.." onChange={handleSearch} />
+
+      {/*add to card click next buy total button5 */}
+      <button onClick={handleTotal}>buy Now</button>
     </div>
+
+    {/*copy paste secalenton same code here usin g therianary opearotor */}
       <div className="flex gap-20 p-10 justify-center flex-wrap">
         {loading?<Scaleton/>:copy.length===0?<p>No Datas Found</p>:copy.map((e,i)=>(
 
