@@ -1,0 +1,448 @@
+Node_notes
+
+Day 1 - Node Js - BackEnd Server Intro
+
+Notes
+Fullscreen
+Node.js Notes · History, Features, and Three Types of Modules
+
+1. What is Node.js?
+English: Node.js is an open-source, cross-platform JavaScript runtime. It runs JavaScript outside the browser using Google’s V8 engine. Developers use it to build backend APIs, command-line tools, and real-time applications. Node.js Learn
+
+Tamil-la: Browser-la JavaScript use panni button click, form handling pannuvom. Node.js use pannina, adhe JavaScript-la backend server create pannalaam, files read pannalaam, database-kooda communicate pannalaam.
+
+2. Who developed Node.js, when, and why?
+English: Node.js was created by Ryan Dahl in 2009. He introduced it at JSConf EU in November 2009. His goal was to build network applications that could handle many connections efficiently. When a request waits for a file, database, or network response, the server can keep handling other work using non-blocking I/O. mindFLOW
+
+Tamil-la: Oru user request database response-ku wait pannudhu nu vechukonga. Andha wait time-la server vera user requests-ah handle panna mudiyum. Response ready aanadhum first request-ah continue pannum. Indha maadhiri neraya connections-ah efficiently handle panna dhaan Ryan Dahl Node.js-ah develop pannaar.
+
+3. Important Node.js Features
+Feature 1 · V8 JavaScript Engine
+English: V8 executes JavaScript. Node.js uses the same engine that powers JavaScript in Google Chrome and adds APIs for tasks such as file access and networking. Node.js Learn
+
+Tamil-la: V8 namma JavaScript code-ah run pannum. Node.js-la irukkura fs and http APIs use panni files read pannalaam, HTTP server create pannalaam.
+
+Feature 2 · Asynchronous and Non-blocking I/O
+English: An asynchronous I/O operation can finish later while the current JavaScript execution continues. For example, fs.readFile() starts a file read and calls its callback when the operation finishes. Node.js also provides synchronous APIs such as fs.readFileSync(), which block the current thread until they finish. Node.js Learn
+
+Tamil-la: File read complete aagura varaikkum next line wait panna vendiya avasiyam illa. Read mudinjadhum callback execute aagum.
+
+// async-demo.cjs
+const fs = require("node:fs");
+
+console.log("1. Start");
+
+fs.readFile(__filename, "utf8", (error, content) => {
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  console.log(`3. File read complete (${content.length} characters)`);
+});
+
+console.log("2. Continue other work");
+Run node async-demo.cjs. The output comes in the order 1 → 2 → 3. __filename points to this script, so the example can read its own file.
+
+Feature 3 · Event-driven Architecture and Event Loop
+English: Node.js runs handlers when events occur. An incoming HTTP request, a timer becoming due, or a completed file read can trigger a callback. The event loop lets Node.js run those callbacks when they are ready and the JavaScript thread is available. Node.js Learn
+
+Tamil-la: Browser-la button click aana handler run aagum la? Adhe maadhiri backend-la request vandha request handler run aagum. Database response ready aana, andha response-ah process panra code continue aagum.
+
+Feature 4 · Main JavaScript Thread and Concurrency
+English: In a typical Node.js process, application JavaScript runs on one main thread by default. Many I/O operations can be in progress at the same time because the operating system or a worker pool helps handle them. A long CPU-heavy JavaScript task can delay other requests. Worker threads are an option for CPU-intensive JavaScript. Node.js Learn
+
+Tamil-la: Orey nerathula neraya requests database response-ku wait pannalaam. Aana main thread-la romba neram odura calculation potta, mattha requests-oda callback delay aagum. I/O concurrency and JavaScript parallel execution are different concepts.
+
+Feature 5 · Streams
+English: Streams let you process data in chunks. For example, fs.createReadStream() can read a large file piece by piece. This is useful for video delivery, large file downloads, and processing large CSV files.
+
+Tamil-la: Periya file-ah handle pannumbodhu, konjam konjama data read panni process pannalaam. Full file content-ah memory-la ore time-la load panna avasiyam kuraigiradhu.
+
+Feature 6 · Cross-platform and npm Ecosystem
+English: Node.js runs on Windows, macOS, and Linux. npm lets you install packages such as Express for HTTP APIs and Mongoose for working with MongoDB. Your project records its package dependencies in package.json.
+
+Tamil-la: Windows-la ready panna backend project-ah Linux server-la run panna mudiyum. Express maadhiri package use pannina routing logic-ah easy-ah setup pannalaam.
+
+4. Three Types of Node.js Modules
+A module is reusable code that you can load into another file. In interviews, the three types describe where the module comes from. CommonJS and ES Modules describe how you import and export it.
+
+Type 1 · Built-in Modules
+Built-in modules come with Node.js. You can load them directly. Common examples are node:fs for files, node:http for HTTP servers, and node:path for handling paths.
+
+const path = require("node:path");
+
+console.log(path.extname("students.csv")); // .csv
+Real use: A backend checks the extension of an uploaded file when deciding how to process it.
+
+Type 2 · Local or User-defined Modules
+A local module is a file you write in your project. Export a function or value from that file and load it using a relative path such as ./studentService.cjs.
+
+Real use: Keep student-related logic in a service module so multiple routes can reuse it. In CommonJS, module.exports exposes the code and require("./file.cjs") loads it.
+
+Type 3 · Third-party Modules
+Third-party modules are packages developed outside your project. Install them with a package manager such as npm and load them by package name. For example, npm install express installs Express and records it as a project dependency.
+
+Real use: Express provides routing methods such as app.get() and app.post() for building APIs.
+
+5. Practical Program · Student API Using All Three Module Types
+This example uses CommonJS and the .cjs extension. It combines node:path, your own studentService.cjs, and Express.
+
+Step 1 · Set up the project
+mkdir student-api
+cd student-api
+npm init -y
+npm install express
+Step 2 · Write your own module
+studentService.cjs
+
+function getStudents() {
+  return [
+    { id: 1, name: "Arun", course: "MERN" },
+    { id: 2, name: "Priya", course: "React" },
+  ];
+}
+
+module.exports = { getStudents };
+Step 3 · Load all three modules and create a route
+server.cjs
+
+const path = require("node:path");                         // Built-in
+const { getStudents } = require("./studentService.cjs");  // Local
+const express = require("express");                        // Third-party
+
+const app = express();
+
+app.get("/students", (req, res) => {
+  const reportFileName = path.basename("reports/students.csv");
+
+  res.json({
+    reportFileName,
+    students: getStudents(),
+  });
+});
+
+app.listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+Step 4 · Run and test
+node server.cjs
+Open http://localhost:3000/students in your browser. You’ll get this JSON response.
+
+{
+  "reportFileName": "students.csv",
+  "students": [
+    { "id": 1, "name": "Arun", "course": "MERN" },
+    { "id": 2, "name": "Priya", "course": "React" }
+  ]
+}
+Request flow: Express receives GET /students → node:path extracts the report filename → your getStudents() function returns the array → res.json() sends the response. The report path here is an example string. The student data comes from the local module.
+
+CommonJS and ES Modules
+Operation
+
+CommonJS .cjs
+
+ES Modules .mjs
+
+Load a built-in module
+
+const path = require("node:path")
+
+import path from "node:path"
+
+Load a local module
+
+const { getStudents } = require("./studentService.cjs")
+
+import { getStudents } from "./studentService.mjs"
+
+Load a third-party module
+
+const express = require("express")
+
+import express from "express"
+
+Export a function
+
+module.exports = { getStudents }
+
+export { getStudents }
+
+Interview Answer · Two Short Paragraphs
+“Node.js is an open-source JavaScript runtime built on Google’s V8 engine. Ryan Dahl created it in 2009 to build network applications that could handle many connections efficiently. Its event-driven, non-blocking I/O model lets a server continue handling other work while it waits for operations such as file reads or database responses.”
+
+“In a Node.js project, I use three types of modules. Built-in modules come with Node.js, like fs and path. Local modules are files I write and export from my project. Third-party modules are packages I install, like Express. I can load modules using CommonJS require() or ES Module import syntax, depending on the project setup.”
+
+What is run time
+
+What is a Runtime?
+A runtime is the environment that runs your code and gives it access to tools it can use while running. In JavaScript, the engine executes the code, and the runtime provides the engine and APIs for tasks such as handling timers, responding to clicks, or reading files.
+
+Tamil-la: Namma ezhudhura JavaScript code-ah execute panra environment dhaan runtime. Andha environment-la enna APIs irukko, adha use panni namma code different tasks pannum.
+
+Where JavaScript runs
+
+What it can do
+
+Example
+
+Browser runtime
+
+Access and update the webpage using DOM APIs
+
+document.querySelector("h1")
+
+Node.js runtime
+
+Access files and create servers using Node.js APIs
+
+require("node:fs").readFileSync("notes.txt", "utf8")
+
+Engine vs runtime: Chrome and Node.js both use the V8 engine to execute JavaScript. Chrome provides browser APIs like document. Node.js provides APIs like fs for working with files.
+
+Interview answer: “A runtime is the environment in which a program executes. Node.js is a JavaScript runtime that uses V8 to run JavaScript outside the browser and provides APIs for tasks like file handling and networking.”
+===================================================================================================================
+Day 2 - Node js - File - Path - OS
+
+Notes
+Fullscreen
+All four come with Node.js. For these .js examples, use the same project you set up earlier with "type": "module" in package.json.
+
+1. path Module
+Use path to work with file and folder paths. It handles platform-specific separators when you join path segments.
+
+Tamil-la notes folder-kulla student.txt file irundha, andha rendu parts-ah path.join() use panni combine pannalaam. path path string-ah handle pannum. File create panna fs use pannuvom.
+
+Method
+
+Purpose
+
+path.join()
+
+Joins path segments
+
+path.resolve()
+
+Builds an absolute path. Relative paths resolve from the current working directory
+
+path.basename()
+
+Gets the filename
+
+path.dirname()
+
+Gets the parent directory portion
+
+path.extname()
+
+Gets the file extension, including the dot
+
+path-demo.js
+import path from "node:path";
+
+const filePath = path.join("notes", "student.txt");
+
+console.log("Joined path:", filePath);
+console.log("File name:", path.basename(filePath)); // student.txt
+console.log("Folder:", path.dirname(filePath));     // notes
+console.log("Extension:", path.extname(filePath));   // .txt
+console.log("Absolute path:", path.resolve(filePath));
+Run node path-demo.js. The joined path looks like notes\student.txt on Windows and notes/student.txt on macOS or Linux.
+
+Interview question · What is the difference between join() and resolve()?
+join() combines path segments. resolve() returns an absolute path. For example, path.resolve("student.txt") gives the full path to student.txt inside the current working directory.
+
+2. fs Module · File Create, Read, Update, Delete
+fs means file system. It performs the actual operations on files and folders. The examples use synchronous methods so you can follow each operation in order.
+
+Tamil-la path file enga irukku-nu path ready pannum. fs andha path-ah use panni file-ah create, read, update, delete pannum.
+
+Operation
+
+Method
+
+What happens
+
+Create
+
+writeFileSync()
+
+Creates a file. If the file already exists, it replaces its content by default
+
+Read
+
+readFileSync()
+
+Reads the content. Pass "utf8" to get a text string
+
+Update by adding
+
+appendFileSync()
+
+Adds content at the end
+
+Update by replacing
+
+writeFileSync()
+
+Replaces the whole content
+
+Delete
+
+unlinkSync()
+
+Deletes the file
+
+file-demo.js
+import fs from "node:fs";
+import path from "node:path";
+
+const filePath = path.resolve("student-demo.txt");
+
+// 1. Create a new file.
+// "wx" makes this fail if the file already exists.
+fs.writeFileSync(filePath, "Name: Arun\n", { flag: "wx" });
+console.log("File created");
+
+// 2. Read the file.
+const originalContent = fs.readFileSync(filePath, "utf8");
+console.log("Original content:\n" + originalContent);
+
+// 3. Update by adding a line.
+fs.appendFileSync(filePath, "Course: MERN\n");
+
+const updatedContent = fs.readFileSync(filePath, "utf8");
+console.log("Updated content:\n" + updatedContent);
+
+// 4. Delete the demo file.
+fs.unlinkSync(filePath);
+console.log("File deleted");
+Run node file-demo.js.
+
+File created
+Original content:
+Name: Arun
+
+Updated content:
+Name: Arun
+Course: MERN
+
+File deleted
+The last line deletes the demo file. To inspect it in VS Code after running the program, comment out the delete step. If you run the create step again while the file exists, the "wx" flag makes it fail instead of overwriting it.
+
+Interview question · What is the difference between writeFileSync() and appendFileSync()?
+By default, writeFileSync() replaces existing content. appendFileSync() keeps the existing content and adds new content at the end. Both block further JavaScript execution on the current thread until the operation finishes. In an HTTP request handler, asynchronous methods from node:fs/promises let the server handle other work while file I/O is pending.
+
+3. process Module
+process represents the currently running Node.js program. You can access it directly as a global. The example imports it explicitly.
+
+Tamil-la node process-demo.js Arun nu terminal-la run pannina, Arun namma program-ku anuppura input. Andha input-ah process.argv moolama edukkalaam.
+
+Property or method
+
+Purpose
+
+process.argv
+
+Gets command-line arguments
+
+process.cwd()
+
+Gets the current working directory
+
+process.env
+
+Reads environment variables
+
+process.pid
+
+Gets the program’s process ID
+
+process.version
+
+Gets the Node.js version running the program
+
+process-demo.js
+import process from "node:process";
+
+const studentName = process.argv[2] || "Student";
+const port = process.env.PORT || "3000";
+
+console.log("Student:", studentName);
+console.log("Working directory:", process.cwd());
+console.log("Process ID:", process.pid);
+console.log("Node version:", process.version);
+console.log("Configured port:", port);
+Run node process-demo.js Arun. You’ll see Student: Arun.
+
+Argument index
+
+Value in this example
+
+process.argv[0]
+
+Path to the Node.js executable
+
+process.argv[1]
+
+Path to process-demo.js
+
+process.argv[2]
+
+Arun, the first argument you passed
+
+Interview question · What does process.cwd() return?
+It returns the current working directory of the Node.js process. In this example, that’s the folder you were in when you ran the command. It can differ from the folder containing the script.
+
+4. os Module
+Use os to read details about the environment where Node.js is running, such as the operating system, machine name, and memory.
+
+Tamil-la Namma program Windows-la run aagudha, Linux-la run aagudha, computer-ku evlo memory irukku-nu os module use panni therinjukkalaam.
+
+Method
+
+Purpose
+
+os.platform()
+
+Returns values like win32, linux, or darwin
+
+os.arch()
+
+Returns the CPU architecture for which the Node.js binary was compiled, such as x64 or arm64
+
+os.hostname()
+
+Gets the machine name
+
+os.homedir()
+
+Gets the current user’s home directory
+
+os.totalmem()
+
+Gets total system memory in bytes
+
+os.freemem()
+
+Gets free system memory in bytes
+
+os-demo.js
+import os from "node:os";
+
+const bytesPerGiB = 1024 ** 3;
+const totalMemory = os.totalmem() / bytesPerGiB;
+const freeMemory = os.freemem() / bytesPerGiB;
+
+console.log("Platform:", os.platform());
+console.log("Architecture:", os.arch());
+console.log("Machine name:", os.hostname());
+console.log("Home directory:", os.homedir());
+console.log("Total RAM:", totalMemory.toFixed(2), "GiB");
+console.log("Free RAM:", freeMemory.toFixed(2), "GiB");
+Run node os-demo.js. The output depends on your machine. On Windows, os.platform() returns win32 even when you’re running 64-bit Node.js.
+
+Interview question · What is the difference between process and os?
+process.pid tells you the ID of the running Node.js program. os.hostname() tells you the name of the machine running it. For memory, process.memoryUsage() reports memory used by the Node.js process, while os.totalmem() reports total system memory.
+===================================================================================================================

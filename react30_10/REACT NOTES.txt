@@ -8,6 +8,8 @@ REACT NOTES
 6.npm.cmd install react-router-dom {use method 5,6 for autofill}
 7.add in vs code in css@import 'tailwindcss' , tailwind() import tailwindcss from "react"
 8.browserrouter for react-routerdom
+
+
 Day 1 - React Intro + React VITE - 8 - Advanced React
 
 Text
