@@ -1,0 +1,6030 @@
+Javanotes
+
+DAY 1 — JAVASCRIPT
+Intro JS → Core JS → Advanced JS Foundations
+1. What is JavaScript?
+JavaScript is a programming language mainly used to make web pages and applications interactive and dynamic.
+
+JavaScript can run in:
+
+Browser
+
+Node.js
+
+Servers
+
+Desktop applications
+
+Mobile applications
+
+Other JavaScript runtimes
+
+Example:
+
+console.log("Hello JavaScript");
+Output:
+
+Hello JavaScript
+console.log() is used to print information to the console.
+
+2. How JavaScript Code Works
+A simple JavaScript program:
+
+let age = 25;
+
+console.log(age);
+JavaScript roughly processes the program like this:
+
+Source Code
+    ↓
+JavaScript Engine
+    ↓
+Parsing
+    ↓
+Execution
+    ↓
+Output
+For example:
+
+let age = 25;
+console.log(age);
+The engine understands:
+
+Create a variable named age
+        ↓
+Store the value 25
+        ↓
+Call console.log()
+        ↓
+Read age
+        ↓
+Print 25
+3. JavaScript Syntax
+Syntax means the rules used to write JavaScript code correctly.
+
+Example:
+
+let name = "Bala";
+Breakdown:
+
+let       → keyword
+name      → variable name
+=         → assignment operator
+"Bala"    → string value
+;         → semicolon
+General structure:
+
+keyword variableName = value;
+Example:
+
+let age = 25;
+4. Statements
+A statement is an instruction given to JavaScript.
+
+Example:
+
+let age = 25;
+Another statement:
+
+console.log(age);
+Multiple statements:
+
+let name = "Bala";
+let age = 25;
+
+console.log(name);
+console.log(age);
+5. Semicolon
+JavaScript allows semicolons to be omitted in many situations.
+
+Both can work:
+
+let age = 25;
+and:
+
+let age = 25
+Recommended style:
+
+let age = 25;
+Use semicolons consistently.
+
+6. Comments
+Comments are ignored by JavaScript.
+
+Single-line comment
+// This is a comment
+let age = 25;
+Multi-line comment
+/*
+This is
+a multi-line
+comment
+*/
+Comments are useful for explaining code.
+
+7. Variables
+A variable is a named location used to hold a value.
+
+Example:
+
+let age = 25;
+Here:
+
+age → variable name
+25  → value
+Think of it as:
+
+age
+ ↓
+25
+8. Creating Variables
+JavaScript has three variable declarations:
+
+var
+let
+const
+Modern JavaScript primarily uses:
+
+let
+const
+var exists for historical reasons and has different scoping behavior.
+
+9. let
+Use let when the variable's value may change.
+
+Example:
+
+let age = 25;
+
+age = 26;
+
+console.log(age);
+Output:
+
+26
+The variable was first assigned:
+
+25
+Then changed to:
+
+26
+10. const
+Use const when the variable should not be reassigned.
+
+Example:
+
+const country = "India";
+
+console.log(country);
+You cannot do:
+
+const country = "India";
+
+country = "USA";
+This produces an error because a const variable cannot be reassigned.
+
+11. Important Difference Between let and const
+let age = 25;
+
+age = 30;
+Allowed.
+
+But:
+
+const age = 25;
+
+age = 30;
+Not allowed.
+
+Simple rule:
+
+Value will change?
+        ↓
+       let
+
+Value will not be reassigned?
+        ↓
+      const
+Prefer const by default and use let when reassignment is actually required.
+
+12. Variable Naming Rules
+Valid:
+
+let age;
+let userName;
+let firstName;
+let _value;
+let $price;
+Invalid:
+
+let 1name;
+let first-name;
+let let;
+A variable cannot begin with a number.
+
+Correct:
+
+let name1;
+Incorrect:
+
+let 1name;
+13. JavaScript is Case Sensitive
+These are different variables:
+
+let age = 20;
+let Age = 30;
+let AGE = 40;
+They are three different identifiers.
+
+14. Naming Convention
+JavaScript commonly uses camelCase.
+
+Good:
+
+let firstName;
+let lastName;
+let userAge;
+let totalPrice;
+Avoid:
+
+let first_name;
+let FIRSTNAME;
+CamelCase is the common JavaScript convention.
+
+15. Primitive Data Types
+For Day 1, focus only on JavaScript primitive values.
+
+JavaScript has these primitive data types:
+
+1. String
+2. Number
+3. BigInt
+4. Boolean
+5. Undefined
+6. Null
+7. Symbol
+For beginner-level JavaScript, the most important ones are:
+
+String
+Number
+Boolean
+Undefined
+Null
+We will cover the complete primitive set below.
+
+16. String
+A string represents text.
+
+Examples:
+
+let name = "Bala";
+let city = 'Coimbatore';
+Both are strings.
+
+You can use:
+
+"Hello"
+'Hello'
+Example:
+
+const message = "Hello JavaScript";
+
+console.log(message);
+Output:
+
+Hello JavaScript
+17. String Syntax
+Strings can be written using:
+
+"Hello"
+'Hello'
+`Hello`
+The backtick version is called a template literal.
+
+Example:
+
+const name = "Bala";
+
+console.log(`Hello ${name}`);
+Output:
+
+Hello Bala
+${name} inserts the value of name.
+
+18. Number
+JavaScript uses the number type for normal numeric values.
+
+Examples:
+
+let age = 25;
+let price = 99.99;
+let temperature = -10;
+JavaScript does not separate normal integers and floating-point numbers into different primitive types.
+
+These are all number:
+
+10
+10.5
+-20
+0
+19. Special Number Values
+JavaScript numbers can also represent:
+
+Infinity
+-Infinity
+NaN
+Example:
+
+console.log(10 / 0);
+Output:
+
+Infinity
+Example:
+
+console.log("hello" * 10);
+Output:
+
+NaN
+NaN means:
+
+Not-a-Number
+Important:
+
+typeof NaN
+returns:
+
+"number"
+20. BigInt
+BigInt is used for very large integers.
+
+Example:
+
+const bigNumber = 123456789012345678901234567890n;
+Notice the:
+
+n
+at the end.
+
+Example:
+
+console.log(bigNumber);
+BigInt is a separate primitive type.
+
+You can check:
+
+console.log(typeof bigNumber);
+Output:
+
+bigint
+Do not mix BigInt and Number directly:
+
+10n + 5;
+This causes an error.
+
+Use:
+
+10n + 5n;
+21. Boolean
+Boolean represents one of two values:
+
+true
+false
+Example:
+
+let isLoggedIn = true;
+let isAdmin = false;
+Boolean values are heavily used in conditions.
+
+Example:
+
+let age = 25;
+
+console.log(age >= 18);
+Output:
+
+true
+22. Undefined
+undefined means a value has not been assigned.
+
+Example:
+
+let name;
+
+console.log(name);
+Output:
+
+undefined
+The variable exists, but no value was assigned.
+
+23. Null
+null represents an intentional absence of a value.
+
+Example:
+
+let user = null;
+This means:
+
+user currently has no value
+null is intentionally assigned.
+
+Compare:
+
+let a;
+Here:
+
+a → undefined
+But:
+
+let b = null;
+Here:
+
+b → null
+24. Symbol
+Symbol is a primitive used mainly for creating unique identifiers.
+
+Example:
+
+const id = Symbol("id");
+Another:
+
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2);
+Output:
+
+false
+Even though both have the same description, they are unique symbols.
+
+For basic application development, Symbol is less commonly used than String, Number, Boolean, etc.
+
+25. typeof Operator
+typeof tells you the type of a value.
+
+Example:
+
+console.log(typeof "Hello");
+Output:
+
+string
+Example:
+
+console.log(typeof 25);
+Output:
+
+number
+Example:
+
+console.log(typeof true);
+Output:
+
+boolean
+Example:
+
+console.log(typeof undefined);
+Output:
+
+undefined
+Example:
+
+console.log(typeof 10n);
+Output:
+
+bigint
+26. Important typeof Behavior
+typeof null
+returns:
+
+"object"
+This is a historical JavaScript behavior.
+
+It does NOT mean null is an object type.
+
+null is a primitive value.
+
+27. Primitive Values Summary
+String
+Number
+BigInt
+Boolean
+Undefined
+Null
+Symbol
+Examples:
+
+"Hello"                    // String
+25                         // Number
+12345678901234567890n      // BigInt
+true                       // Boolean
+undefined                  // Undefined
+null                       // Null
+Symbol("id")               // Symbol
+28. Operators
+Operators are symbols or keywords used to perform operations.
+
+Main operator categories:
+
+1. Arithmetic
+2. Assignment
+3. Comparison
+4. Logical
+5. Unary
+6. Ternary
+7. Nullish coalescing
+8. Optional chaining
+For Day 1, master the first six first.
+
+29. Arithmetic Operators
+Arithmetic operators perform mathematical operations.
+
++     Addition
+-     Subtraction
+*     Multiplication
+/     Division
+%     Remainder
+**    Exponentiation
+Example:
+
+let a = 10;
+let b = 3;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);
+console.log(a ** b);
+Results:
+
+13
+7
+30
+3.333...
+1
+1000
+30. Addition
+let a = 10;
+let b = 20;
+
+let result = a + b;
+
+console.log(result);
+Output:
+
+30
+31. String Concatenation
+The + operator can also combine strings.
+
+let firstName = "Bala";
+let lastName = "Kumar";
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName);
+Output:
+
+Bala Kumar
+32. String + Number
+JavaScript may convert values during +.
+
+Example:
+
+console.log("10" + 5);
+Output:
+
+105
+Why?
+
+Because + with a string can perform string concatenation.
+
+Be careful with implicit type conversion.
+
+33. Other Arithmetic Operations
+Example:
+
+console.log("10" - 5);
+Output:
+
+5
+Here JavaScript converts "10" to a number.
+
+This is called type coercion.
+
+For predictable code, avoid relying on confusing implicit conversions.
+
+34. Assignment Operators
+Basic assignment:
+
+let age = 25;
+= means:
+
+assign the value on the right
+to the variable on the left
+It does NOT mean mathematical equality.
+
+35. Compound Assignment
+Instead of:
+
+let score = 10;
+
+score = score + 5;
+You can write:
+
+let score = 10;
+
+score += 5;
+Other operators:
+
++=
+-=
+*=
+/=
+%=
+**=
+Example:
+
+let score = 10;
+
+score += 5;   // 15
+score -= 3;   // 12
+score *= 2;   // 24
+score /= 4;   // 6
+36. Increment and Decrement
+Increment:
+
+let count = 0;
+
+count++;
+Now:
+
+count = 1
+Decrement:
+
+count--;
+Now:
+
+count = 0
+37. Comparison Operators
+Comparison operators compare values.
+
+>       greater than
+<       less than
+>=      greater than or equal
+<=      less than or equal
+===     strict equality
+!==     strict inequality
+Example:
+
+let age = 25;
+
+console.log(age > 18);
+Output:
+
+true
+38. Strict Equality ===
+Prefer:
+
+===
+instead of:
+
+==
+Example:
+
+console.log(5 === 5);
+Output:
+
+true
+But:
+
+console.log(5 === "5");
+Output:
+
+false
+Because:
+
+5       → number
+"5"     → string
+Different types.
+
+39. Loose Equality ==
+Example:
+
+console.log(5 == "5");
+Output:
+
+true
+JavaScript converts the values before comparing them.
+
+This can produce unexpected results.
+
+Recommended:
+
+===
+!==
+Use strict equality unless you have a specific reason not to.
+
+40. Logical Operators
+Logical operators combine conditions.
+
+&&    AND
+||    OR
+!     NOT
+41. AND &&
+Both conditions must be true.
+
+let age = 25;
+let hasLicense = true;
+
+console.log(age >= 18 && hasLicense);
+Output:
+
+true
+Think:
+
+Condition 1 → true
+Condition 2 → true
+
+true && true
+      ↓
+     true
+If either condition is false:
+
+true && false → false
+42. OR ||
+At least one condition must be true.
+
+let isAdmin = false;
+let isOwner = true;
+
+console.log(isAdmin || isOwner);
+Output:
+
+true
+Because one condition is true.
+
+43. NOT !
+! reverses a boolean value.
+
+let isLoggedIn = true;
+
+console.log(!isLoggedIn);
+Output:
+
+false
+Another:
+
+let isAdmin = false;
+
+console.log(!isAdmin);
+Output:
+
+true
+44. Ternary Operator
+Ternary is a short form of a simple if...else.
+
+Syntax:
+
+condition ? valueIfTrue : valueIfFalse
+Example:
+
+let age = 20;
+
+let result = age >= 18 ? "Adult" : "Minor";
+
+console.log(result);
+Output:
+
+Adult
+Equivalent:
+
+let result;
+
+if (age >= 18) {
+    result = "Adult";
+} else {
+    result = "Minor";
+}
+Use ternary for simple decisions.
+
+Do not create extremely complicated nested ternaries.
+
+45. Control Flow
+Control flow determines the order in which code executes.
+
+Normal execution:
+
+console.log("A");
+console.log("B");
+console.log("C");
+Output:
+
+A
+B
+C
+Control flow allows JavaScript to make decisions.
+
+46. if Statement
+Syntax:
+
+if (condition) {
+    // code
+}
+Example:
+
+let age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+The code inside {} runs only when the condition is true.
+
+47. if...else
+Syntax:
+
+if (condition) {
+    // true code
+} else {
+    // false code
+}
+Example:
+
+let age = 16;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+Output:
+
+Minor
+48. else if
+Used when there are multiple conditions.
+
+Example:
+
+let marks = 75;
+
+if (marks >= 90) {
+    console.log("A+");
+} else if (marks >= 75) {
+    console.log("A");
+} else if (marks >= 60) {
+    console.log("B");
+} else {
+    console.log("C");
+}
+Output:
+
+A
+JavaScript checks conditions from top to bottom.
+
+Once a matching condition is found, the corresponding block executes.
+
+49. Important if/else Execution Process
+Example:
+
+let age = 25;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+Execution:
+
+age = 25
+   ↓
+age >= 18 ?
+   ↓
+25 >= 18
+   ↓
+true
+   ↓
+execute if block
+   ↓
+"Adult"
+The else block is skipped.
+
+50. Truthy and Falsy
+JavaScript converts values to boolean when they are used as conditions.
+
+Falsy values include:
+
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+Most other values are truthy.
+
+Example:
+
+if ("hello") {
+    console.log("Runs");
+}
+Because "hello" is truthy.
+
+51. Boolean Conversion
+You can explicitly convert a value to boolean using:
+
+Boolean(value)
+Example:
+
+console.log(Boolean(1));
+Output:
+
+true
+Example:
+
+console.log(Boolean(0));
+Output:
+
+false
+52. State
+State means the current value or condition of something at a particular point in time.
+
+Example:
+
+let count = 0;
+Current state:
+
+count = 0
+Then:
+
+count = 1;
+New state:
+
+count = 1
+Then:
+
+count = 2;
+New state:
+
+count = 2
+So:
+
+Initial State
+     ↓
+count = 0
+     ↓
+Update
+     ↓
+count = 1
+     ↓
+Update
+     ↓
+count = 2
+53. State with let
+let is useful when state needs to change.
+
+Example:
+
+let balance = 1000;
+
+balance = balance - 200;
+
+console.log(balance);
+Output:
+
+800
+State changed:
+
+1000
+ ↓
+-200
+ ↓
+800
+54. State with Boolean
+Example:
+
+let isLoggedIn = false;
+
+isLoggedIn = true;
+
+console.log(isLoggedIn);
+Initial state:
+
+false
+New state:
+
+true
+This type of boolean state is extremely common in applications.
+
+55. State + Condition
+Example:
+
+let isLoggedIn = true;
+
+if (isLoggedIn) {
+    console.log("Show dashboard");
+} else {
+    console.log("Show login page");
+}
+Process:
+
+isLoggedIn
+    ↓
+true
+    ↓
+if condition
+    ↓
+Show dashboard
+56. State Does NOT Mean Only let
+State is a concept.
+
+A state is simply the current condition/value of something.
+
+For example:
+
+const status = "success";
+This can represent state even though status cannot be reassigned.
+
+So:
+
+state ≠ let
+
+let = variable declaration mechanism
+state = current condition/value of something
+57. Expression vs Statement
+An expression produces a value.
+
+Example:
+
+10 + 20
+Produces:
+
+30
+Another:
+
+age >= 18
+Produces:
+
+true or false
+A statement performs an action.
+
+Example:
+
+let age = 25;
+Another:
+
+if (age >= 18) {
+    console.log("Adult");
+}
+58. Operator Precedence
+JavaScript follows rules for deciding which operation happens first.
+
+Example:
+
+let result = 10 + 5 * 2;
+Multiplication happens first:
+
+5 * 2 = 10
+10 + 10 = 20
+Result:
+
+20
+Use parentheses when you want to make the intention clear:
+
+let result = (10 + 5) * 2;
+Result:
+
+30
+Good practice:
+
+const result = (a + b) * c;
+rather than relying heavily on precedence rules.
+
+59. Type Conversion
+Type conversion means changing one data type into another.
+
+Example:
+
+const value = "123";
+
+const number = Number(value);
+
+console.log(number);
+Now:
+
+"123" → 123
+60. Common Conversion Functions
+String conversion:
+
+String(123);
+Number conversion:
+
+Number("123");
+Boolean conversion:
+
+Boolean(1);
+Examples:
+
+console.log(String(100));
+console.log(Number("100"));
+console.log(Boolean(1));
+61. Explicit vs Implicit Conversion
+Explicit:
+
+const value = Number("100");
+You explicitly tell JavaScript:
+
+Convert this to Number
+Implicit:
+
+console.log("100" - 20);
+JavaScript automatically converts "100" to a number.
+
+For beginners, prefer explicit conversion when the type matters.
+
+62. Important Primitive Example
+let name = "Bala";
+let age = 25;
+let isStudent = true;
+let score;
+let selectedUser = null;
+Types:
+
+console.log(typeof name);          // string
+console.log(typeof age);           // number
+console.log(typeof isStudent);     // boolean
+console.log(typeof score);         // undefined
+console.log(typeof selectedUser);  // object
+Remember:
+
+typeof null → "object"
+This is a historical JavaScript quirk.
+
+63. A Complete Small Program
+const name = "Bala";
+let age = 25;
+let isLoggedIn = true;
+
+console.log("Name:", name);
+console.log("Age:", age);
+
+if (isLoggedIn) {
+    console.log("User is logged in");
+} else {
+    console.log("User is not logged in");
+}
+
+if (age >= 18) {
+    console.log("User is an adult");
+} else {
+    console.log("User is a minor");
+}
+Execution concept:
+
+Create name
+      ↓
+Create age
+      ↓
+Create login state
+      ↓
+Print name
+      ↓
+Print age
+      ↓
+Check login state
+      ↓
+Check age
+      ↓
+Print appropriate messages
+64. The Correct Learning Process
+Do NOT try to learn JavaScript randomly.
+
+Follow this order.
+
+STEP 1 — Understand values
+Learn:
+
+String
+Number
+Boolean
+Undefined
+Null
+BigInt
+Symbol
+Understand:
+
+"hello"
+25
+true
+undefined
+null
+100n
+Symbol("id")
+STEP 2 — Understand variables
+Learn:
+
+let
+const
+var
+But focus mainly on:
+
+let
+const
+Understand:
+
+const name = "Bala";
+let age = 25;
+STEP 3 — Understand operators
+Learn:
+
+Arithmetic
+Assignment
+Comparison
+Logical
+Increment/decrement
+Ternary
+Especially:
+
++
+-
+*
+/
+%
+**
+=
++=
+-=
+===
+!==
+>
+<
+>=
+<=
+&&
+||
+!
+?
+:
+STEP 4 — Understand expressions
+Example:
+
+age >= 18
+Understand that this produces:
+
+true
+STEP 5 — Understand conditions
+Learn:
+
+if
+else
+else if
+Example:
+
+if (age >= 18) {
+    console.log("Adult");
+}
+STEP 6 — Understand truthy/falsy
+Learn why:
+
+if (value) {
+}
+can behave differently depending on the value.
+
+Know the falsy values:
+
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+STEP 7 — Understand state
+Understand how values change over time.
+
+Example:
+
+let count = 0;
+
+count = count + 1;
+count = count + 1;
+State:
+
+0
+↓
+1
+↓
+2
+STEP 8 — Understand type conversion
+Learn:
+
+String()
+Number()
+Boolean()
+And understand implicit coercion.
+
+65. Beginner Mistakes to Avoid
+Mistake 1
+Using = when you mean comparison.
+
+Wrong:
+
+if (age = 18) {
+}
+Usually you want:
+
+if (age === 18) {
+}
+Mistake 2
+Using == everywhere.
+
+Prefer:
+
+===
+!==
+Mistake 3
+Changing a const variable.
+
+Wrong:
+
+const age = 25;
+
+age = 30;
+Use let if reassignment is required:
+
+let age = 25;
+
+age = 30;
+Mistake 4
+Confusing undefined and null.
+
+let a;
+means:
+
+undefined
+while:
+
+let b = null;
+means:
+
+intentionally empty
+Mistake 5
+Thinking typeof null is "null".
+
+It is:
+
+typeof null
+Result:
+
+"object"
+This is a JavaScript historical quirk.
+
+Mistake 6
+Not understanding string + number.
+
+console.log("10" + 5);
+Result:
+
+"105"
+But:
+
+console.log("10" - 5);
+Result:
+
+5
+Understand type coercion before depending on such behavior.
+
+66. Day 1 Practice — Level 1
+Write the output of each program before running it.
+
+Question 1
+let a = 10;
+let b = 20;
+
+console.log(a + b);
+Question 2
+let age = 20;
+
+console.log(age >= 18);
+Question 3
+let name = "Bala";
+
+console.log(typeof name);
+Question 4
+let value;
+
+console.log(typeof value);
+Question 5
+let isLoggedIn = false;
+
+if (isLoggedIn) {
+    console.log("Dashboard");
+} else {
+    console.log("Login");
+}
+67. Day 1 Practice — Level 2
+Create:
+
+const name = "Bala";
+let age = 25;
+let isStudent = true;
+Then print:
+
+Name
+Age
+Student status
+Use:
+
+console.log()
+68. Day 1 Practice — Level 3
+Create:
+
+let age = 25;
+Write a program that prints:
+
+Adult
+if age is 18 or greater.
+
+Otherwise print:
+
+Minor
+Expected structure:
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+69. Day 1 Practice — Level 4
+Create:
+
+let marks = 85;
+Build a grading system:
+
+90+  → A+
+75+  → A
+60+  → B
+50+  → C
+Below 50 → Fail
+Use:
+
+if
+else if
+else
+70. Day 1 Practice — Level 5
+Create:
+
+let balance = 1000;
+let withdrawal = 300;
+Calculate the remaining balance.
+
+Expected:
+
+700
+Then check:
+
+If balance is greater than or equal to withdrawal:
+    allow withdrawal
+Otherwise:
+    reject withdrawal
+This combines:
+
+variables
+operators
+comparison
+condition
+state
+71. Day 1 Master Example
+This example combines almost everything learned today.
+
+const userName = "Bala";
+
+let age = 25;
+let balance = 1000;
+let isLoggedIn = true;
+
+console.log("User:", userName);
+console.log("Age:", age);
+console.log("Balance:", balance);
+
+if (!isLoggedIn) {
+    console.log("Please login");
+} else {
+    console.log("Welcome", userName);
+
+    if (age >= 18) {
+        console.log("User is an adult");
+
+        const withdrawal = 300;
+
+        if (balance >= withdrawal) {
+            balance -= withdrawal;
+
+            console.log("Withdrawal successful");
+            console.log("Remaining balance:", balance);
+        } else {
+            console.log("Insufficient balance");
+        }
+    } else {
+        console.log("User is a minor");
+    }
+}
+The concepts involved are:
+
+const
+let
+String
+Number
+Boolean
+Variables
+Assignment
+Arithmetic
+Comparison
+Logical NOT
+if
+else
+Nested conditions
+State update
+Compound assignment
+console.log
+72. What You Should Understand After Day 1
+You should be able to explain:
+
+JavaScript
+What JavaScript is
+How JavaScript code executes
+What syntax means
+What a statement is
+What an expression is
+Variables
+What a variable is
+let
+const
+Variable naming
+Reassignment
+Primitive Types
+String
+Number
+BigInt
+Boolean
+Undefined
+Null
+Symbol
+Operators
+Arithmetic
+Assignment
+Comparison
+Logical
+Increment/decrement
+Ternary
+Control Flow
+if
+else
+else if
+Boolean Logic
+true
+false
+truthy
+falsy
+&&
+||
+!
+State
+Initial state
+State update
+Current state
+Type Conversion
+String()
+Number()
+Boolean()
+73. Day 1 Final Mental Model
+Remember JavaScript like this:
+
+VALUES
+  ↓
+VARIABLES
+  ↓
+OPERATORS
+  ↓
+EXPRESSIONS
+  ↓
+CONDITIONS
+  ↓
+CONTROL FLOW
+  ↓
+STATE CHANGES
+  ↓
+PROGRAM BEHAVIOR
+Example:
+
+let age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+Understand it as:
+
+20
+ ↓
+stored in age
+ ↓
+age >= 18
+ ↓
+comparison produces true
+ ↓
+if receives true
+ ↓
+if block executes
+ ↓
+"Adult" is printed
+That is the foundation of JavaScript.
+
+74. Day 1 Checklist
+Before moving to Day 2, make sure you can write these without copying:
+
+let
+const
+Primitive values:
+
+"hello"
+100
+true
+undefined
+null
+100n
+Symbol("id")
+Operators:
+
++
+-
+*
+/
+%
+**
+=
++=
+-=
+===
+!==
+>
+<
+>=
+<=
+&&
+||
+!
+Conditions:
+
+if
+else if
+else
+Type checking:
+
+typeof
+Type conversion:
+
+String()
+Number()
+Boolean()
+Output:
+
+console.log()
+And you should be able to build a small program using all of them.
+
+DAY 1 GOLDEN RULE
+Do not memorize JavaScript syntax blindly.
+
+For every piece of code, ask:
+
+1. What value do I have?
+2. Where is the value stored?
+3. What type is the value?
+4. What operation am I performing?
+5. What value does the expression produce?
+6. Is there a condition?
+7. Is the condition true or false?
+8. Which block executes?
+9. Does the state change?
+10. What is the final value?
+Example:
+
+let count = 5;
+
+if (count > 3) {
+    count += 2;
+}
+
+console.log(count);
+Mental execution:
+
+count = 5
+   ↓
+count > 3
+   ↓
+5 > 3
+   ↓
+true
+   ↓
+execute if block
+   ↓
+count += 2
+   ↓
+count = 7
+   ↓
+console.log(count)
+   ↓
+7
+If you can trace code like this, you are learning JavaScript correctly rather than simply memorizing syntax.
+============================================================================================================================
+Day 2 - Js Non Primitive Data Types
+
+Text
+Fullscreen
+JAVASCRIPT COMPLETE CLASS NOTES
+
+1. WHAT IS A FUNCTION?
+
+A function is a reusable block of code used to perform a particular task. It helps avoid writing the same code repeatedly.
+
+Syntax:
+
+function functionName() {
+
+// statements
+
+}
+
+Example:
+
+function greet() {
+
+console.log("Welcome to JavaScript");
+
+}
+
+greet();
+
+2. FUNCTION TYPES BASED ON PARAMETERS AND RETURN
+
+Type 1: No Parameters, No Return
+
+function add() {
+
+let a = 10;
+
+let b = 20;
+
+console.log(a + b);
+
+}
+
+add();
+
+Type 2: With Parameters, No Return
+
+function add(a, b) {
+
+console.log(a + b);
+
+}
+
+add(10, 20);
+
+Type 3: No Parameters, With Return
+
+function add() {
+
+return 10 + 20;
+
+}
+
+let result = add();
+
+console.log(result);
+
+Type 4: With Parameters, With Return
+
+function add(a, b) {
+
+return a + b;
+
+}
+
+let result = add(10, 20);
+
+console.log(result);
+
+3. FUNCTION DECLARATION
+
+function square(num) {
+
+return num * num;
+
+}
+
+console.log(square(5));
+
+4. FUNCTION EXPRESSION
+
+const multiply = function(a, b) {
+
+return a * b;
+
+};
+
+console.log(multiply(4, 5));
+
+5. ARROW FUNCTION
+
+Arrow functions provide a shorter syntax for writing functions.
+
+const greet = () => {
+
+console.log("Hello");
+
+};
+
+greet();
+
+6. ARROW FUNCTION TYPES
+
+No Parameters:
+
+const greet = () => {
+
+console.log("Hello");
+
+};
+
+One Parameter:
+
+const square = num => {
+
+return num * num;
+
+};
+
+Multiple Parameters:
+
+const add = (a, b) => {
+
+return a + b;
+
+};
+
+Single-Line Implicit Return:
+
+const add = (a, b) => a + b;
+
+Multiline Arrow Function:
+
+const calculate = (a, b) => {
+
+let total = a + b;
+
+return total;
+
+};
+
+Return Object:
+
+const createUser = name => ({ name: name, active: true });
+
+7. DEFAULT PARAMETERS
+
+const greet = (name = "Guest") => {
+
+console.log("Hello " + name);
+
+};
+
+greet();
+
+greet("Arun");
+
+8. REST PARAMETERS
+
+const total = (...numbers) => {
+
+let sum = 0;
+
+for (let num of numbers) {
+
+sum += num;
+
+}
+
+return sum;
+
+};
+
+console.log(total(10, 20, 30));
+
+9. CALLBACK FUNCTION
+
+A callback is a function passed to another function as an argument.
+
+const calculate = (a, b, operation) => {
+
+return operation(a, b);
+
+};
+
+const add = (a, b) => a + b;
+
+console.log(calculate(10, 20, add));
+
+10. WHAT IS AN ARRAY?
+
+An array stores multiple values in a single variable. Array indexing starts from zero.
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits[0]);
+
+console.log(fruits.length);
+
+11. ARRAY CREATE, READ, UPDATE, DELETE
+
+let fruits = ["Apple", "Banana"];
+
+// Create / Add
+
+fruits.push("Mango");
+
+fruits.unshift("Orange");
+
+// Read
+
+console.log(fruits[0]);
+
+// Update
+
+fruits[1] = "Grapes";
+
+// Delete
+
+fruits.pop();
+
+fruits.shift();
+
+fruits.splice(0, 1);
+
+console.log(fruits);
+
+12. ARRAY METHODS
+
+let numbers = [10, 20, 30, 40, 50];
+
+console.log(numbers.includes(20));
+
+console.log(numbers.indexOf(30));
+
+console.log(numbers.slice(1, 3));
+
+numbers.splice(1, 1);
+
+console.log(numbers);
+
+13. FOR LOOP
+
+for (let i = 1; i <= 5; i++) {
+
+console.log(i);
+
+}
+
+14. WHILE LOOP
+
+let i = 1;
+
+while (i <= 5) {
+
+console.log(i);
+
+i++;
+
+}
+
+15. DO WHILE LOOP
+
+let i = 1;
+
+do {
+
+console.log(i);
+
+i++;
+
+} while (i <= 5);
+
+16. FOR...OF LOOP
+
+Used to iterate over iterable values such as arrays and strings.
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+for (let fruit of fruits) {
+
+console.log(fruit);
+
+}
+
+17. FOR...IN LOOP
+
+Used to iterate over enumerable property keys of an object.
+
+let student = {
+
+name: "Arun",
+
+age: 22,
+
+city: "Chennai"
+
+};
+
+for (let key in student) {
+
+console.log(key, student[key]);
+
+}
+
+18. FOREACH
+
+forEach executes a callback for each array element.
+
+let numbers = [10, 20, 30];
+
+numbers.forEach((num, index) => {
+
+console.log(index, num);
+
+});
+
+19. MAP
+
+map creates a new array by transforming each element.
+
+let numbers = [10, 20, 30];
+
+let doubled = numbers.map(num => num * 2);
+
+console.log(doubled);
+
+20. FILTER
+
+filter creates a new array containing matching elements.
+
+let numbers = [10, 20, 30, 40];
+
+let result = numbers.filter(num => num > 20);
+
+console.log(result);
+
+21. FIND
+
+find returns the first matching element or undefined.
+
+let numbers = [10, 20, 30];
+
+let result = numbers.find(num => num > 15);
+
+console.log(result);
+
+22. REDUCE
+
+reduce combines array elements into one accumulated result.
+
+let numbers = [10, 20, 30];
+
+let total = numbers.reduce((sum, num) => sum + num, 0);
+
+console.log(total);
+
+23. WHAT IS AN OBJECT?
+
+An object stores related data using key-value pairs.
+
+let student = {
+
+name: "Arun",
+
+age: 22,
+
+city: "Chennai"
+
+};
+
+console.log(student.name);
+
+console.log(student["age"]);
+
+24. OBJECT CREATE, READ, UPDATE, DELETE
+
+let employee = {
+
+name: "Kumar",
+
+salary: 30000
+
+};
+
+// Read
+
+console.log(employee.name);
+
+// Add
+
+employee.department = "IT";
+
+// Update
+
+employee.salary = 35000;
+
+// Delete
+
+delete employee.department;
+
+console.log(employee);
+
+25. OBJECT METHODS
+
+let student = {
+
+name: "Arun",
+
+age: 22
+
+};
+
+console.log(Object.keys(student));
+
+console.log(Object.values(student));
+
+console.log(Object.entries(student));
+
+26. ARRAY OF OBJECTS
+
+let students = [
+
+{ id: 1, name: "Arun", age: 21 },
+
+{ id: 2, name: "Kumar", age: 22 }
+
+];
+
+// Read
+
+console.log(students[0].name);
+
+// Add
+
+students.push({ id: 3, name: "Priya", age: 20 });
+
+// Update
+
+students = students.map(student =>
+
+student.id === 2
+
+? { ...student, age: 23 }
+
+: student
+
+);
+
+// Delete
+
+students = students.filter(student => student.id !== 1);
+
+console.log(students);
+
+27. FOR...OF WITH ARRAY OF OBJECTS
+
+let employees = [
+
+{ name: "Arun", salary: 25000 },
+
+{ name: "Priya", salary: 35000 }
+
+];
+
+for (let employee of employees) {
+
+console.log(employee.name, employee.salary);
+
+}
+
+28. FOR...IN WITH OBJECT
+
+let product = {
+
+name: "Laptop",
+
+price: 50000,
+
+stock: 10
+
+};
+
+for (let key in product) {
+
+console.log(key, product[key]);
+
+}
+
+29. SPREAD OPERATOR
+
+let a = [10, 20];
+
+let b = [...a, 30];
+
+console.log(b);
+
+let user = { name: "Arun", age: 21 };
+
+let updatedUser = { ...user, age: 22 };
+
+console.log(updatedUser);
+
+30. DESTRUCTURING
+
+let numbers = [10, 20];
+
+let [a, b] = numbers;
+
+console.log(a, b);
+
+let student = { name: "Arun", age: 21 };
+
+let { name, age } = student;
+
+console.log(name, age);
+
+31. PRACTICE TASKS
+
+Easy:
+
+1. Find the largest number in an array without Math.max().
+
+2. Count even and odd numbers in an array.
+
+3. Create a function to calculate a student's total marks.
+
+4. Reverse a string without reverse().
+
+5. Add, update and delete an item from an array.
+
+Medium:
+
+1. Remove duplicate numbers without Set.
+
+2. Find the second largest distinct number.
+
+3. Calculate total salary from an array of employee objects.
+
+4. Group students based on Pass and Fail.
+
+5. Create a shopping cart with quantity and total price.
+
+Hard:
+
+1. Create an inventory system with stock updates.
+
+2. Build an employee payroll calculation.
+
+3. Find the first non-repeating character.
+
+4. Create a banking transaction validation system.
+
+5. Group products by category and calculate category totals.
+================================================================================================================================
+JAVASCRIPT ES6 – COMPLETE NOTES WITH HISTORY & EXAMPLES
+
+1. WHAT IS ES?
+
+ES stands for ECMAScript.
+
+ECMAScript is the official standard that defines how the JavaScript programming language works.
+
+JavaScript is the language developers write, while ECMAScript defines its syntax, rules and features.
+
+ECMAScript is maintained by Ecma International through the TC39 committee.
+
+Example:
+
+const name = "Arun";
+
+const greet = () => {
+
+console.log(`Welcome ${name}`);
+
+};
+
+greet();
+
+Here "const", arrow functions and template literals are ES6 features.
+
+---
+
+2. JAVASCRIPT HISTORY
+
+Who created JavaScript?
+
+- Creator: Brendan Eich
+
+- Company: Netscape Communications
+
+- Year: 1995
+
+- Purpose: To make static HTML webpages interactive.
+
+Initially, JavaScript was called Mocha, then LiveScript, and finally JavaScript.
+
+JavaScript and Java are different programming languages.
+
+Why was JavaScript created?
+
+Earlier webpages mainly displayed static content using HTML.
+
+JavaScript was introduced to support user interaction, form handling and dynamic webpage behavior.
+
+---
+
+3. JAVASCRIPT & ECMASCRIPT HISTORY TIMELINE
+
+Year| Version| Important Changes
+
+1995| JavaScript| Created by Brendan Eich
+
+1996| Standardization| Submitted to Ecma International
+
+1997| ES1| First official ECMAScript standard
+
+1998| ES2| Editorial and standards alignment
+
+1999| ES3| Regular expressions, try/catch and improvements
+
+2009| ES5| Strict mode, JSON and array methods
+
+2015| ES6 / ES2015| Major modern JavaScript features
+
+2016| ES2016| "includes()", "**"
+
+2017| ES2017| "async/await", "Object.values()"
+
+2018| ES2018| Object spread/rest, async iteration
+
+2019| ES2019| "flat()", "flatMap()"
+
+2020| ES2020| Optional chaining, nullish coalescing
+
+2021| ES2021| "replaceAll()", logical assignment
+
+2022| ES2022| ".at()", class fields, top-level await
+
+2023| ES2023| "toSorted()", "toReversed()"
+
+2024| ES2024| "Object.groupBy()", "Promise.withResolvers()"
+
+2025| ES2025| Set methods, iterator helpers, "RegExp.escape()"
+
+What happened to ES4?
+
+ES4 was planned but never officially released because of disagreements about the language design.
+
+The standardization work continued toward ES5 and later ES6.
+
+---
+
+4. WHAT IS ES6?
+
+ES6 stands for ECMAScript 6.
+
+It was officially released in June 2015 and is also called ES2015.
+
+ES6 introduced modern syntax and features that made JavaScript easier to organize, maintain and reuse.
+
+Why was ES6 introduced?
+
+Before ES6, developers commonly used "var", traditional functions and callback-based programming.
+
+ES6 introduced features such as:
+
+- "let" and "const"
+
+- Arrow functions
+
+- Template literals
+
+- Destructuring
+
+- Spread syntax
+
+- Rest parameters
+
+- Default parameters
+
+- Classes
+
+- Modules
+
+- Promises
+
+- Set and Map
+
+These features are heavily used in modern React and Node.js applications.
+
+---
+
+5. ES5 VS ES6
+
+ES5| ES6
+
+"var"| "let", "const"
+
+Traditional functions| Arrow functions
+
+String concatenation| Template literals
+
+Manual property extraction| Destructuring
+
+Manual array copying| Spread syntax
+
+Constructor functions| Class syntax
+
+Callback-based patterns| Native Promises
+
+No standard JS module syntax| Import and Export
+
+Manual default value handling| Default parameters
+
+No built-in Set and Map| Set and Map
+
+---
+
+6. IMPORTANT ES6 FEATURES WITH CODE
+
+6.1 LET AND CONST
+
+"let" is used to declare a block-scoped variable that can be reassigned.
+
+"const" is used to declare a block-scoped binding that cannot be reassigned.
+
+var a = 10;
+
+let age = 20;
+
+age = 21;
+
+const name = "Arun";
+
+console.log(age);
+
+console.log(name);
+
+Important: A "const" object can still have its properties updated.
+
+const student = {
+
+name: "Arun"
+
+};
+
+student.name = "Kumar";
+
+console.log(student);
+
+---
+
+6.2 ARROW FUNCTIONS
+
+Arrow functions provide a shorter way to write functions.
+
+They also capture "this" from their surrounding scope rather than creating their own "this".
+
+Before ES6:
+
+function add(a, b) {
+
+return a + b;
+
+}
+
+console.log(add(10, 20));
+
+ES6:
+
+const add = (a, b) => {
+
+return a + b;
+
+};
+
+console.log(add(10, 20));
+
+Short syntax:
+
+const add = (a, b) => a + b;
+
+console.log(add(10, 20));
+
+React usage:
+
+const App = () => {
+
+return <h1>Hello React</h1>;
+
+};
+
+export default App;
+
+---
+
+6.3 TEMPLATE LITERALS
+
+Template literals use backticks and "${}" to insert expressions into strings.
+
+Before ES6:
+
+const name = "Arun";
+
+const age = 22;
+
+console.log(
+
+"My name is " + name + " and age is " + age
+
+);
+
+ES6:
+
+const name = "Arun";
+
+const age = 22;
+
+console.log(`My name is ${name} and age is ${age}`);
+
+---
+
+6.4 DESTRUCTURING
+
+Destructuring extracts values from arrays and properties from objects into variables.
+
+Object destructuring:
+
+const student = {
+
+name: "Arun",
+
+age: 22
+
+};
+
+const { name, age } = student;
+
+console.log(name);
+
+console.log(age);
+
+Array destructuring:
+
+const numbers = [10, 20, 30];
+
+const [first, second] = numbers;
+
+console.log(first);
+
+console.log(second);
+
+React usage:
+
+const [count, setCount] = useState(0);
+
+---
+
+6.5 SPREAD SYNTAX
+
+Spread syntax expands array elements or object properties in supported contexts.
+
+It is commonly used to create shallow copies and combine data.
+
+Array example:
+
+const a = [10, 20];
+
+const b = [...a, 30];
+
+console.log(b);
+
+Output:
+
+[10, 20, 30]
+
+Object example:
+
+const user = {
+
+name: "Arun",
+
+age: 22
+
+};
+
+const updated = {
+
+...user,
+
+age: 23
+
+};
+
+console.log(updated);
+
+React usage:
+
+setStudents(prev => [...prev, newStudent]);
+
+History note: Array spread was introduced in ES6. Object spread was standardized in ES2018.
+
+---
+
+6.6 REST PARAMETERS
+
+Rest parameters collect multiple function arguments into an array.
+
+const add = (...numbers) => {
+
+let total = 0;
+
+for (const number of numbers) {
+
+total += number;
+
+}
+
+return total;
+
+};
+
+console.log(add(10, 20, 30));
+
+Output:
+
+60
+
+Difference:
+
+- Spread expands values.
+
+- Rest collects values.
+
+---
+
+6.7 DEFAULT PARAMETERS
+
+Default parameters provide fallback values when arguments are missing or "undefined".
+
+const greet = (name = "Guest") => {
+
+console.log(`Welcome ${name}`);
+
+};
+
+greet();
+
+greet("Arun");
+
+Output:
+
+Welcome Guest
+
+Welcome Arun
+
+---
+
+6.8 CLASSES
+
+ES6 introduced class syntax for object-oriented programming.
+
+JavaScript classes still use prototype-based inheritance internally.
+
+class Student {
+
+constructor(name, age) {
+
+this.name = name;
+
+this.age = age;
+
+}
+
+display() {
+
+console.log(this.name, this.age);
+
+}
+
+}
+
+const s1 = new Student("Arun", 22);
+
+s1.display();
+
+---
+
+6.9 IMPORT AND EXPORT
+
+ES6 modules allow developers to separate code into multiple files.
+
+math.js
+
+export const add = (a, b) => {
+
+return a + b;
+
+};
+
+app.js
+
+import { add } from "./math.js";
+
+console.log(add(10, 20));
+
+This approach is commonly used in React and modern Node.js projects.
+
+---
+
+6.10 PROMISES
+
+A Promise represents the eventual success or failure of an asynchronous operation.
+
+Native Promises were introduced in ES6.
+
+const promise = new Promise((resolve, reject) => {
+
+const success = true;
+
+if (success) {
+
+resolve("Data received");
+
+} else {
+
+reject("Failed");
+
+}
+
+});
+
+promise
+
+.then(result => console.log(result))
+
+.catch(error => console.log(error));
+
+Important: "async" and "await" were introduced later in ES2017, not ES6.
+
+---
+
+6.11 SET
+
+A "Set" stores unique values.
+
+const numbers = [1, 2, 2, 3, 3, 4];
+
+const unique = [...new Set(numbers)];
+
+console.log(unique);
+
+Output:
+
+[1, 2, 3, 4]
+
+---
+
+6.12 MAP
+
+A "Map" stores key-value pairs.
+
+Unlike ordinary objects, Map keys can be values of different types.
+
+const student = new Map();
+
+student.set("name", "Arun");
+
+student.set("age", 22);
+
+console.log(student.get("name"));
+
+console.log(student.get("age"));
+
+---
+
+7. IMPORTANT FEATURES AFTER ES6
+
+ES2016 – INCLUDES
+
+const numbers = [10, 20, 30];
+
+console.log(numbers.includes(20));
+
+Output:
+
+true
+
+ES2017 – ASYNC / AWAIT
+
+const getUsers = async () => {
+
+const response = await fetch(
+
+"https://jsonplaceholder.typicode.com/users"
+
+);
+
+const data = await response.json();
+
+console.log(data);
+
+};
+
+getUsers();
+
+ES2018 – OBJECT SPREAD
+
+const user = {
+
+name: "Arun",
+
+age: 22
+
+};
+
+const updated = {
+
+...user,
+
+city: "Chennai"
+
+};
+
+console.log(updated);
+
+ES2019 – FLAT
+
+const numbers = [1, [2, 3], [4, 5]];
+
+console.log(numbers.flat());
+
+Output:
+
+[1, 2, 3, 4, 5]
+
+ES2020 – OPTIONAL CHAINING
+
+const user = {
+
+address: {
+
+city: "Chennai"
+
+}
+
+};
+
+console.log(user.address?.city);
+
+console.log(user.company?.name);
+
+Optional chaining helps safely access nested properties when intermediate values may be "null" or "undefined".
+
+ES2020 – NULLISH COALESCING
+
+const value = null;
+
+const result = value ?? "Default";
+
+console.log(result);
+
+Output:
+
+Default
+
+ES2021 – REPLACEALL
+
+const text = "apple apple apple";
+
+console.log(text.replaceAll("apple", "orange"));
+
+ES2022 – AT
+
+const numbers = [10, 20, 30];
+
+console.log(numbers.at(-1));
+
+Output:
+
+30
+
+ES2023 – TOSORTED
+
+const numbers = [30, 10, 20];
+
+const sorted = numbers.toSorted((a, b) => a - b);
+
+console.log(sorted);
+
+console.log(numbers);
+
+Output:
+
+[10, 20, 30]
+
+[30, 10, 20]
+
+"toSorted()" returns a sorted copy without mutating the original array.
+
+ES2024 – OBJECT.GROUPBY
+
+const employees = [
+
+{ name: "Arun", department: "IT" },
+
+{ name: "Kumar", department: "HR" },
+
+{ name: "Priya", department: "IT" }
+
+];
+
+const result = Object.groupBy(
+
+employees,
+
+employee => employee.department
+
+);
+
+console.log(result);
+
+ES2025 – NEW SET METHODS
+
+const a = new Set([1, 2, 3]);
+
+const b = new Set([3, 4, 5]);
+
+const result = a.union(b);
+
+console.log([...result]);
+
+Output:
+
+[1, 2, 3, 4, 5]
+
+---
+
+8. WHO MAINTAINS ECMASCRIPT?
+
+ECMAScript is standardized by Ecma International through the TC39 committee.
+
+TC39 stands for Technical Committee 39.
+
+The committee reviews proposed JavaScript features, discusses their design and decides when they are ready for standardization.
+
+TC39 PROPOSAL STAGES
+
+Stage 0 – Strawperson
+
+↓
+
+Stage 1 – Proposal
+
+↓
+
+Stage 2 – Draft
+
+↓
+
+Stage 2.7 – Testing & Validation
+
+↓
+
+Stage 3 – Candidate
+
+↓
+
+Stage 4 – Finished
+
+↓
+
+Eligible for ECMAScript Edition
+
+A feature reaching Stage 4 can be included in an upcoming ECMAScript edition.
+
+Browser and Node.js support may vary depending on the feature and runtime version.
+
+---
+
+9. WHAT IS BABEL?
+
+Babel is a JavaScript compiler.
+
+It can transform modern JavaScript syntax into older syntax for compatibility with older environments.
+
+Modern JavaScript:
+
+const add = (a, b) => a + b;
+
+Possible transformed output:
+
+var add = function(a, b) {
+
+return a + b;
+
+};
+
+Babel is not a JavaScript version.
+
+It is a tool used to transform JavaScript code.
+
+---
+
+10. WHAT IS VITE?
+
+Vite is a modern frontend development and build tool.
+
+It provides a fast development server and tools for building production applications.
+
+Vite is commonly used to create React applications.
+
+Create React with Vite:
+
+npm create vite@latest
+
+General process:
+
+Developer Writes JavaScript / React
+
+↓
+
+Vite Development Server
+
+↓
+
+Transforms Code as Needed
+
+↓
+
+Browser Executes
+
+↓
+
+React UI Displays
+
+The specific transformation and bundling tools depend on the Vite version and plugins.
+
+---
+
+11. JAVASCRIPT, ECMASCRIPT, BABEL AND VITE
+
+Technology| Purpose
+
+JavaScript| Programming language
+
+ECMAScript| Official JavaScript language standard
+
+TC39| Committee responsible for evolving ECMAScript
+
+Babel| JavaScript compiler and syntax transformer
+
+Vite| Frontend development and build tool
+
+React| JavaScript library for building user interfaces
+
+Node.js| JavaScript runtime outside the browser
+
+---
+
+12. ES6 FEATURES USED IN REACT
+
+Arrow Functions
+
+const App = () => {
+
+return <h1>Hello</h1>;
+
+};
+
+Destructuring
+
+const [count, setCount] = useState(0);
+
+Spread Syntax
+
+setStudents(prev => [...prev, newStudent]);
+
+Object Spread
+
+setForm(prev => ({
+
+...prev,
+
+name: "Arun"
+
+}));
+
+Import and Export
+
+import { useState } from "react";
+
+export default App;
+
+Template Literals
+
+const message = `Welcome ${name}`;
+
+Note: React Hooks such as "useState" and "useEffect" are React features, not ES6 language features.
+
+---
+
+13. IMPORTANT INTERVIEW QUESTIONS
+
+1. What is the full form of ES?
+
+2. What is ECMAScript?
+
+3. What is the difference between JavaScript and ECMAScript?
+
+4. Who created JavaScript?
+
+5. In which year was JavaScript created?
+
+6. Which company introduced JavaScript?
+
+7. Why was JavaScript created?
+
+8. What were the original names of JavaScript?
+
+9. What is ES6?
+
+10. Why is ES6 called ES2015?
+
+11. When was ES6 released?
+
+12. What happened to ES4?
+
+13. What is the difference between ES5 and ES6?
+
+14. What is the difference between "var", "let" and "const"?
+
+15. What is an arrow function?
+
+16. What is the difference between arrow functions and normal functions?
+
+17. What are template literals?
+
+18. What is destructuring?
+
+19. What is the difference between spread and rest syntax?
+
+20. What are default parameters?
+
+21. What are JavaScript classes?
+
+22. What are ES6 modules?
+
+23. What is the difference between named and default exports?
+
+24. What is a Promise?
+
+25. Were "async" and "await" introduced in ES6?
+
+26. What is the difference between Set and Map?
+
+27. What is optional chaining?
+
+28. What is nullish coalescing?
+
+29. What is the difference between "sort()" and "toSorted()"?
+
+30. What is Babel?
+
+31. What is Vite?
+
+32. What is TC39?
+
+33. Who maintains the ECMAScript standard?
+
+34. How are new JavaScript features introduced?
+
+35. Which ES6 features are commonly used in React?
+
+---
+
+14. FINAL REVISION
+
+JavaScript History
+
+- 1995 – JavaScript created by Brendan Eich at Netscape.
+
+- 1997 – ECMAScript 1 standardized.
+
+- 1999 – ECMAScript 3 released.
+
+- 2009 – ECMAScript 5 released.
+
+- 2015 – ECMAScript 6 released.
+
+- 2016 onward – Annual ECMAScript editions.
+
+Important ES6 Features
+
+- let
+
+- const
+
+- Arrow functions
+
+- Template literals
+
+- Destructuring
+
+- Array spread
+
+- Rest parameters
+
+- Default parameters
+
+- Classes
+
+- Import and Export
+
+- Promises
+
+- Set
+
+- Map
+
+Later ECMAScript Features
+
+- async/await – ES2017
+
+- Object spread – ES2018
+
+- flat() – ES2019
+
+- Optional chaining – ES2020
+
+- Nullish coalescing – ES2020
+
+- replaceAll() – ES2021
+
+- at() – ES2022
+
+- toSorted() – ES2023
+
+- Object.groupBy() – ES2024
+
+- Set union() – ES2025
+
+Final Interview Answer
+
+ECMAScript is the official standard of JavaScript. JavaScript was created by Brendan Eich in 1995 at Netscape. ES6, also called ES2015, was a major JavaScript update released in June 2015. It introduced features such as let, const, arrow functions, template literals, destructuring, classes, modules, Promises, Set and Map. These features made JavaScript development more expressive and are widely used in modern React and Node.js applications.
+
+Official References
+
+ECMAScript Specification: https://tc39.es/ecma262/
+
+TC39 Proposals: https://github.com/tc39/proposals
+
+MDN JavaScript Guide: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+========================================================================================================================
+day4 no notes 
+=======================================================================================================================
+Day 5 - Array Methods - Functions
+
+Text
+Fullscreen
+JavaScript Array Methods – Complete Interview Notes with Examples
+
+JavaScript-ல் Array Methods என்பது array-க்குள் இருக்கும் data-வை search, filter, update, calculate, validate, sort செய்ய பயன்படுத்தப்படும் built-in methods. React மற்றும் Node.js applications-ல் இந்த methods ரொம்ப முக்கியம்.
+
+இங்கே some(), every(), includes(), reduce() மற்றும் interview-க்கு முக்கியமான மற்ற methods-க்கும் definition, syntax, examples, output, practical usage கொடுத்திருக்கேன்.
+
+1. some() – Check at Least One
+some() method ஒரு array-ல் குறைந்தது ஒரு element condition satisfy பண்ணுதா என்று check செய்யும். ஒரு element condition satisfy செய்தாலே true return செய்யும். எந்த element-மும் satisfy செய்யவில்லை என்றால் false return செய்யும்.
+
+இதை student pass status, product stock availability, user permission checking போன்ற situations-ல் பயன்படுத்தலாம். இது original array-ஐ modify செய்யாது.
+
+Syntax:
+
+array.some((item) => condition);
+Example:
+
+const marks = [35, 42, 75, 28];
+
+const result = marks.some((mark) => mark >= 50);
+
+console.log(result); // true
+Real-world example:
+
+const products = [
+  { name: "Laptop", stock: 0 },
+  { name: "Mouse", stock: 10 },
+  { name: "Keyboard", stock: 0 }
+];
+
+const available = products.some(
+  (product) => product.stock > 0
+);
+
+console.log(available); // true
+2. every() – Check All Elements
+every() method ஒரு array-ல் இருக்கும் எல்லா elements-மும் condition satisfy பண்ணுதா என்று check செய்யும். எல்லாமே satisfy செய்தால் true; ஒரு element fail ஆனாலும் false return செய்யும்.
+
+இதை form validation, student eligibility, all tasks completed checking போன்ற இடங்களில் பயன்படுத்தலாம். Empty array-க்கு every() true return செய்யும் என்பது interview-ல் முக்கியமான point.
+
+Syntax:
+
+array.every((item) => condition);
+Example:
+
+const marks = [65, 75, 80, 90];
+
+const result = marks.every((mark) => mark >= 50);
+
+console.log(result); // true
+Real-world example:
+
+const students = [
+  { name: "Arun", feesPaid: true },
+  { name: "Priya", feesPaid: true },
+  { name: "Kumar", feesPaid: false }
+];
+
+const allPaid = students.every(
+  (student) => student.feesPaid === true
+);
+
+console.log(allPaid); // false
+3. includes() – Check Value Exists
+includes() method ஒரு array-ல் குறிப்பிட்ட value இருக்கிறதா என்று check செய்யும். Value இருந்தால் true, இல்லையென்றால் false return செய்யும்.
+
+இது primitive values-க்கு மிகவும் useful. Numbers, strings, selected IDs, allowed roles போன்றவற்றை check செய்ய பயன்படுத்தலாம். Objects-க்கு includes() reference equality பயன்படுத்தும்; object property check செய்ய some() நல்ல choice.
+
+Syntax:
+
+array.includes(value);
+Example:
+
+const numbers = [10, 20, 30, 40];
+
+console.log(numbers.includes(20)); // true
+console.log(numbers.includes(50)); // false
+Real-world example:
+
+const allowedRoles = ["admin", "manager", "employee"];
+
+const currentRole = "manager";
+
+const result = allowedRoles.includes(currentRole);
+
+console.log(result); // true
+4. reduce() – Calculate Single Result
+reduce() method array-ல் இருக்கும் multiple values-ஐ process செய்து ஒரு final result உருவாக்கும். அந்த result number, string, object அல்லது array ஆக இருக்கலாம்.
+
+இதை total amount calculation, salary total, shopping cart total, grouping, counting போன்ற business logic-களில் பயன்படுத்தலாம். accumulator என்பது previous calculation result; current என்பது தற்போது process செய்யப்படும் element.
+
+Syntax:
+
+array.reduce((accumulator, current) => {
+  return updatedAccumulator;
+}, initialValue);
+Example – Sum:
+
+const numbers = [10, 20, 30, 40];
+
+const total = numbers.reduce((sum, number) => {
+  return sum + number;
+}, 0);
+
+console.log(total); // 100
+How reduce works
+Iteration
+
+Accumulator
+
+Current
+
+New total
+
+1
+
+0
+
+10
+
+10
+
+2
+
+10
+
+20
+
+30
+
+3
+
+30
+
+30
+
+60
+
+4
+
+60
+
+40
+
+100
+
+Real-world example – Shopping cart:
+
+const cart = [
+  { name: "Laptop", price: 50000, qty: 1 },
+  { name: "Mouse", price: 500, qty: 2 },
+  { name: "Keyboard", price: 1500, qty: 1 }
+];
+
+const total = cart.reduce((sum, item) => {
+  return sum + item.price * item.qty;
+}, 0);
+
+console.log(total); // 52500
+5. map() – Transform Every Element
+map() method array-ல் இருக்கும் ஒவ்வொரு element-க்கும் function execute செய்து புதிய array return செய்யும். Original array-ஐ மாற்றாமல் transformed values உருவாக்க இது பயன்படும்.
+
+React-ல் list rendering, API response transformation, product names extraction போன்றவற்றில் அதிகமாக பயன்படுத்துகிறோம்.
+
+const numbers = [1, 2, 3, 4];
+
+const result = numbers.map((num) => num * 2);
+
+console.log(result); // [2, 4, 6, 8]
+Array of objects:
+
+const students = [
+  { id: 1, name: "Arun" },
+  { id: 2, name: "Priya" }
+];
+
+const names = students.map((student) => student.name);
+
+console.log(names); // ["Arun", "Priya"]
+6. filter() – Select Matching Elements
+filter() method condition satisfy செய்யும் elements மட்டும் புதிய array-ஆக return செய்யும். Condition satisfy செய்யாத elements result-ல் இருக்காது.
+
+React search functionality, category filtering, active users list, salary filtering போன்ற இடங்களில் பயன்படுத்தலாம்.
+
+const numbers = [10, 25, 30, 45, 50];
+
+const result = numbers.filter((num) => num > 25);
+
+console.log(result); // [30, 45, 50]
+Real-world example:
+
+const employees = [
+  { name: "Arun", salary: 30000 },
+  { name: "Priya", salary: 50000 },
+  { name: "Kumar", salary: 25000 }
+];
+
+const result = employees.filter(
+  (employee) => employee.salary >= 30000
+);
+
+console.log(result);
+7. find() – Find First Matching Element
+find() method condition satisfy செய்யும் முதல் element-ஐ return செய்யும். Match கிடைக்கவில்லை என்றால் undefined return செய்யும்.
+
+Database response-ல் specific user அல்லது product find செய்ய useful. filter() array return செய்யும்; find() ஒரு element மட்டும் return செய்யும்.
+
+const students = [
+  { id: 1, name: "Arun" },
+  { id: 2, name: "Priya" },
+  { id: 3, name: "Kumar" }
+];
+
+const result = students.find(
+  (student) => student.id === 2
+);
+
+console.log(result);
+// { id: 2, name: "Priya" }
+8. findIndex() – Find Matching Position
+findIndex() method condition satisfy செய்யும் முதல் element-ன் index return செய்யும். Match இல்லையென்றால் -1 return செய்யும்.
+
+Array of objects-ல் update அல்லது delete logic எழுதும்போது இது useful. find() element return செய்யும்; findIndex() index return செய்யும்.
+
+const students = [
+  { id: 1, name: "Arun" },
+  { id: 2, name: "Priya" },
+  { id: 3, name: "Kumar" }
+];
+
+const index = students.findIndex(
+  (student) => student.id === 2
+);
+
+console.log(index); // 1
+9. forEach() – Execute for Each Element
+forEach() method array-ல் இருக்கும் ஒவ்வொரு element-க்கும் callback function execute செய்யும். இது side effects, logging போன்ற operations-க்கு பயன்படும்.
+
+map() போல புதிய array return செய்யாது. forEach() return value எப்போதும் undefined.
+
+const students = ["Arun", "Priya", "Kumar"];
+
+students.forEach((student, index) => {
+  console.log(index, student);
+});
+Output:
+
+0 Arun
+1 Priya
+2 Kumar
+10. sort() – Arrange Elements
+sort() method array elements-ஐ order-ஆக arrange செய்யும். Numbers, strings, salary, price போன்ற data sorting-க்கு பயன்படுத்தலாம்.
+
+Important: sort() original array-ஐ mutate செய்யும். Original data preserve செய்ய வேண்டுமென்றால் [...array].sort() அல்லது modern toSorted() பயன்படுத்தலாம்.
+
+const numbers = [50, 10, 40, 20];
+
+const ascending = [...numbers].sort((a, b) => a - b);
+
+const descending = [...numbers].sort((a, b) => b - a);
+
+console.log(ascending);  // [10, 20, 40, 50]
+console.log(descending); // [50, 40, 20, 10]
+11. slice() vs splice()
+slice() array-ல் இருந்து selected portion-ஐ copy செய்து return செய்யும். Original array change ஆகாது.
+
+splice() original array-ல் elements add, remove அல்லது replace செய்யும். இது original array-ஐ modify செய்யும்.
+
+const numbers = [10, 20, 30, 40, 50];
+
+const result = numbers.slice(1, 4);
+
+console.log(result);  // [20, 30, 40]
+console.log(numbers); // Original unchanged
+const numbers = [10, 20, 30, 40];
+
+numbers.splice(1, 2);
+
+console.log(numbers); // [10, 40]
+12. flat() and flatMap()
+flat() nested arrays-ஐ specified depth வரை flatten செய்யும். Default depth 1.
+
+flatMap() ஒவ்வொரு element-க்கும் mapping செய்து, resulting array-ஐ ஒரு level flatten செய்யும்.
+
+const numbers = [1, [2, 3], [4, 5]];
+
+console.log(numbers.flat());
+// [1, 2, 3, 4, 5]
+const numbers = [1, 2, 3];
+
+const result = numbers.flatMap(
+  (num) => [num, num * 2]
+);
+
+console.log(result);
+// [1, 2, 2, 4, 3, 6]
+13. indexOf(), at(), join(), reverse()
+இந்த methods interview-ல் basic questions-ஆக கேட்கப்படலாம். indexOf() value-ன் index return செய்யும்; at() positive அல்லது negative index மூலம் element access செய்யும்; join() array values-ஐ string-ஆக combine செய்யும்; reverse() original array order-ஐ reverse செய்யும்.
+
+const names = ["Arun", "Priya", "Kumar"];
+
+console.log(names.indexOf("Priya")); // 1
+
+console.log(names.at(-1)); // Kumar
+
+console.log(names.join(", "));
+// Arun, Priya, Kumar
+
+console.log([...names].reverse());
+// ["Kumar", "Priya", "Arun"]
+14. Most Important Interview Differences
+Method
+
+Return type
+
+Main purpose
+
+Mutates original?
+
+some()
+
+Boolean
+
+At least one matches
+
+No
+
+every()
+
+Boolean
+
+All match
+
+No
+
+includes()
+
+Boolean
+
+Value exists
+
+No
+
+reduce()
+
+Any
+
+Accumulate result
+
+No, unless callback mutates data
+
+map()
+
+Array
+
+Transform elements
+
+No
+
+filter()
+
+Array
+
+Select matching elements
+
+No
+
+find()
+
+Element / undefined
+
+First matching value
+
+No
+
+findIndex()
+
+Number
+
+First matching index
+
+No
+
+forEach()
+
+undefined
+
+Execute callback
+
+No
+
+sort()
+
+Array
+
+Sort elements
+
+Yes
+
+slice()
+
+Array
+
+Copy portion
+
+No
+
+splice()
+
+Array of removed elements
+
+Add/remove/replace
+
+Yes
+
+flat()
+
+Array
+
+Flatten nested arrays
+
+No
+
+flatMap()
+
+Array
+
+Map and flatten
+
+No
+
+reverse()
+
+Array
+
+Reverse order
+
+Yes
+
+toSorted()
+
+Array
+
+Non-mutating sort
+
+No
+========================================================================================================================
+Day 6 - CallBack - Promise - Async/Await
+
+Taxt
+Fullscreen
+Part 1 — Callback Functions
+
+1. What is a Callback Function?
+A callback function is a function passed as an argument to another function and executed by that function, either immediately or later.
+
+Syntax:
+
+function main(callback) {
+    callback();
+}
+
+function greet() {
+    console.log("Hello Students");
+}
+
+main(greet);
+Output:
+
+Hello Students
+Here, greet is the callback function and main is the higher-order function.
+
+Important difference:
+
+main(greet);   // Pass function reference
+main(greet()); // Execute immediately and pass result
+2. Types of Callback Functions
+Callbacks are commonly classified by how and when they execute.
+
+Type
+
+Explanation
+
+Example
+
+Synchronous Callback
+
+Executes during the current function call
+
+forEach()
+
+Asynchronous Callback
+
+Executes later when an operation is ready
+
+setTimeout()
+
+Error-first Callback
+
+Receives error as its first argument
+
+Node.js fs.readFile()
+
+Named Callback
+
+Uses a named function
+
+calculate(add)
+
+Anonymous Callback
+
+Uses an unnamed function
+
+setTimeout(function(){},1000)
+
+Arrow Callback
+
+Uses an arrow function
+
+setTimeout(() => {},1000)
+
+Named, anonymous and arrow callbacks describe the function's form; synchronous and asynchronous describe its execution behavior.
+
+3. Synchronous Callback
+function calculate(a, b, callback) {
+    console.log("Calculation Started");
+
+    callback(a, b);
+
+    console.log("Calculation Completed");
+}
+
+function add(a, b) {
+    console.log("Addition:", a + b);
+}
+
+calculate(10, 20, add);
+Output:
+
+Calculation Started
+Addition: 30
+Calculation Completed
+The callback runs immediately, before calculate() finishes.
+
+4. Callback Using Arrow Function
+const calculate = (a, b, callback) => {
+    return callback(a, b);
+};
+
+const result = calculate(10, 5, (x, y) => {
+    return x * y;
+});
+
+console.log(result);
+Output:
+
+50
+Here, the arrow function is passed directly as a callback.
+
+5. Callback with Array Methods
+const students = ["Arun", "Kumar", "Priya"];
+
+students.forEach((student, index) => {
+    console.log(index + 1, student);
+});
+Output:
+
+1 Arun
+2 Kumar
+3 Priya
+Other common callback-based array methods are map(), filter(), find(), some(), every() and reduce().
+
+6. Callback Function with Object
+const student = {
+    name: "Arun",
+    course: "MERN",
+    marks: 85
+};
+
+const displayStudent = (data, callback) => {
+    callback(data);
+};
+
+displayStudent(student, (result) => {
+    console.log("Name:", result.name);
+    console.log("Course:", result.course);
+    console.log("Marks:", result.marks);
+});
+Output:
+
+Name: Arun
+Course: MERN
+Marks: 85
+The object is passed as an argument and accessed inside the callback.
+
+7. Callback with Conditions
+const checkResult = (mark, callback) => {
+    if (mark >= 50) {
+        callback("Pass");
+    } else {
+        callback("Fail");
+    }
+};
+
+checkResult(75, (result) => {
+    console.log("Student Result:", result);
+});
+Output:
+
+Student Result: Pass
+Part 2 — Asynchronous Callbacks and Timers
+8. What is setTimeout()?
+setTimeout() schedules a function to execute once after a specified minimum delay in milliseconds.
+
+Syntax:
+
+setTimeout(callback, delay);
+Interactive setTimeout demonstration
+
+Delay
+
+2 seconds
+
+1s
+
+3s
+
+5s
+
+Code
+
+console.log("Start");
+
+setTimeout(() => {
+console.log("Timer Finished");
+}, 2000);
+
+console.log("End");
+
+Expected console order
+
+Start
+
+Immediately
+
+End
+
+Immediately
+
+Timer Finished
+
+After ~2s
+
+Example:
+
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Welcome to MERN");
+}, 2000);
+
+console.log("End");
+Output:
+
+Start
+End
+
+// After approximately 2 seconds
+Welcome to MERN
+JavaScript does not stop executing the remaining synchronous code while waiting for the timer.
+
+9. What is setInterval()?
+setInterval() schedules a callback repeatedly at approximately the specified interval until it is stopped.
+
+Syntax:
+
+setInterval(callback, delay);
+Example:
+
+let count = 1;
+
+setInterval(() => {
+    console.log("Count:", count);
+    count++;
+}, 1000);
+Output:
+
+Count: 1
+Count: 2
+Count: 3
+Count: 4
+...continues
+10. clearInterval()
+clearInterval() stops a repeating timer using the interval ID returned by setInterval().
+
+let count = 1;
+
+const timer = setInterval(() => {
+
+    console.log("Count:", count);
+
+    if (count === 5) {
+        clearInterval(timer);
+        console.log("Timer Stopped");
+    }
+
+    count++;
+
+}, 1000);
+Output:
+
+Count: 1
+Count: 2
+Count: 3
+Count: 4
+Count: 5
+Timer Stopped
+11. clearTimeout()
+clearTimeout() cancels a timeout that has not yet executed.
+
+const timer = setTimeout(() => {
+    console.log("Payment Timeout");
+}, 5000);
+
+clearTimeout(timer);
+
+console.log("Timeout Cancelled");
+Output:
+
+Timeout Cancelled
+Payment Timeout will not print because the timer was cancelled before execution.
+
+12. Real-Time Timer Example — OTP Countdown
+let seconds = 5;
+
+console.log("OTP Sent");
+
+const timer = setInterval(() => {
+
+    console.log("Time Left:", seconds);
+
+    seconds--;
+
+    if (seconds === 0) {
+        clearInterval(timer);
+        console.log("OTP Expired");
+    }
+
+}, 1000);
+Output:
+
+OTP Sent
+Time Left: 5
+Time Left: 4
+Time Left: 3
+Time Left: 2
+Time Left: 1
+OTP Expired
+In a real authentication system, the backend must independently enforce OTP expiry; a frontend timer is only for display.
+
+13. Difference Between Timers
+Method
+
+Purpose
+
+Execution
+
+setTimeout()
+
+Execute once after delay
+
+Once
+
+setInterval()
+
+Execute repeatedly
+
+Repeated
+
+clearTimeout()
+
+Cancel pending timeout
+
+Stops timeout
+
+clearInterval()
+
+Stop repeated execution
+
+Stops interval
+
+Part 3 — Callback Hell
+14. What is Callback Hell?
+Callback hell occurs when multiple dependent asynchronous operations are nested inside each other, making code difficult to read, debug and maintain.
+
+Example:
+
+setTimeout(() => {
+
+    console.log("Step 1: Login");
+
+    setTimeout(() => {
+
+        console.log("Step 2: Fetch Profile");
+
+        setTimeout(() => {
+
+            console.log("Step 3: Fetch Orders");
+
+            setTimeout(() => {
+
+                console.log("Step 4: Payment");
+
+            }, 1000);
+
+        }, 1000);
+
+    }, 1000);
+
+}, 1000);
+Output (one message each second):
+
+Step 1: Login
+Step 2: Fetch Profile
+Step 3: Fetch Orders
+Step 4: Payment
+Problem: Deep nesting makes error handling and code maintenance harder.
+
+Solution: Promises and async/await help organize asynchronous operations.
+
+Part 4 — JavaScript Promises
+15. What is a Promise?
+A Promise is a JavaScript object representing the eventual success or failure of an asynchronous operation.
+
+Promises are commonly used for API calls, database operations, file operations and other asynchronous tasks.
+
+Promise States
+Once fulfilled or rejected, a Promise is settled and cannot change state again.
+
+State
+
+Meaning
+
+Pending
+
+Operation has not completed
+
+Fulfilled
+
+Operation completed successfully
+
+Rejected
+
+Operation failed
+
+16. Promise Syntax
+const myPromise = new Promise((resolve, reject) => {
+
+    // Asynchronous or synchronous work
+
+    if (true) {
+        resolve("Success");
+    } else {
+        reject("Failed");
+    }
+
+});
+resolve(value) — Fulfills the Promise with a value.
+
+reject(reason) — Rejects the Promise with a reason.
+
+.then() — Handles fulfilled values.
+
+.catch() — Handles rejections.
+
+.finally() — Runs cleanup after settlement.
+
+17. Simple Promise Example
+const promise = new Promise((resolve, reject) => {
+
+    let success = true;
+
+    if (success) {
+        resolve("Data Received");
+    } else {
+        reject("Data Failed");
+    }
+
+});
+
+promise
+    .then((result) => {
+        console.log(result);
+    })
+    .catch((error) => {
+        console.log(error);
+    });
+Output:
+
+Data Received
+Change success = false and output becomes:
+
+Data Failed
+18. Promise with setTimeout()
+const getData = new Promise((resolve, reject) => {
+
+    setTimeout(() => {
+
+        resolve("Student Data Loaded");
+
+    }, 2000);
+
+});
+
+console.log("Fetching Data...");
+
+getData.then((result) => {
+    console.log(result);
+});
+Output:
+
+Fetching Data...
+
+// After approximately 2 seconds
+Student Data Loaded
+19. Passing an Object Using resolve()
+You can pass a string, number, array, object or another Promise through resolve().
+
+const getStudent = new Promise((resolve, reject) => {
+
+    const student = {
+        id: 101,
+        name: "Arun",
+        course: "MERN",
+        marks: 90
+    };
+
+    resolve(student);
+
+});
+
+getStudent.then((data) => {
+
+    console.log("Student ID:", data.id);
+    console.log("Name:", data.name);
+    console.log("Course:", data.course);
+    console.log("Marks:", data.marks);
+
+});
+Output:
+
+Student ID: 101
+Name: Arun
+Course: MERN
+Marks: 90
+This is especially useful because API responses and MongoDB documents commonly contain objects.
+
+20. then(), catch() and finally()
+const checkPayment = new Promise((resolve, reject) => {
+
+    const paymentSuccess = true;
+
+    if (paymentSuccess) {
+        resolve({
+            status: "success",
+            amount: 5000
+        });
+    } else {
+        reject(new Error("Payment Failed"));
+    }
+
+});
+
+checkPayment
+    .then((data) => {
+
+        console.log("Payment:", data.status);
+        console.log("Amount:", data.amount);
+
+    })
+    .catch((error) => {
+
+        console.log("Error:", error.message);
+
+    })
+    .finally(() => {
+
+        console.log("Payment Process Completed");
+
+    });
+Success output:
+
+Payment: success
+Amount: 5000
+Payment Process Completed
+Failure output when paymentSuccess = false:
+
+Error: Payment Failed
+Payment Process Completed
+Important: finally() runs for both fulfilled and rejected Promises, making it useful for cleanup, hiding loading indicators and releasing resources.
+
+Part 5 — Promise Chaining
+21. What is Promise Chaining?
+Promise chaining connects multiple .then() methods. The value returned from one .then() becomes the input of the next .then().
+
+Promise.resolve(10)
+
+    .then((num) => {
+        console.log("Step 1:", num);
+        return num * 2;
+    })
+
+    .then((num) => {
+        console.log("Step 2:", num);
+        return num + 5;
+    })
+
+    .then((num) => {
+        console.log("Step 3:", num);
+    })
+
+    .catch((error) => {
+        console.log(error);
+    });
+Output:
+
+Step 1: 10
+Step 2: 20
+Step 3: 25
+22. Promise Chaining with Objects
+Promise.resolve({
+    name: "Priya",
+    marks: 80
+})
+
+.then((student) => {
+
+    console.log("Student:", student.name);
+
+    return {
+        ...student,
+        result: student.marks >= 50 ? "Pass" : "Fail"
+    };
+
+})
+
+.then((student) => {
+
+    console.log("Result:", student.result);
+
+})
+
+.catch((error) => {
+    console.log(error.message);
+});
+Output:
+
+Student: Priya
+Result: Pass
+Part 6 — Promise Static Methods
+The four important Promise combination methods are Promise.all(), Promise.allSettled(), Promise.race() and Promise.any().
+
+Method
+
+Behavior
+
+Real-Time Usage
+
+Promise.all()
+
+All must fulfill; rejects if one rejects
+
+Load dashboard data
+
+Promise.allSettled()
+
+Waits until all settle
+
+Bulk processing
+
+Promise.race()
+
+Settles with the first settled Promise
+
+Request timeout
+
+Promise.any()
+
+Fulfills with first successful Promise; rejects if all reject
+
+Multiple fallback servers
+
+23. Promise.all()
+Executes multiple asynchronous operations concurrently and waits for all of them to succeed.
+
+const user = Promise.resolve({
+    name: "Arun"
+});
+
+const orders = Promise.resolve([
+    "Laptop",
+    "Mobile"
+]);
+
+const payment = Promise.resolve({
+    status: "Paid"
+});
+
+Promise.all([user, orders, payment])
+
+.then((results) => {
+
+    console.log("User:", results[0]);
+    console.log("Orders:", results[1]);
+    console.log("Payment:", results[2]);
+
+})
+
+.catch((error) => {
+    console.log(error);
+});
+Output:
+
+User: { name: 'Arun' }
+Orders: [ 'Laptop', 'Mobile' ]
+Payment: { status: 'Paid' }
+If any input Promise rejects, Promise.all() rejects. It does not automatically cancel the remaining operations.
+
+24. Promise.allSettled()
+Waits for all Promises, whether they succeed or fail.
+
+const p1 = Promise.resolve("User Loaded");
+
+const p2 = Promise.reject("Order Failed");
+
+const p3 = Promise.resolve("Payment Loaded");
+
+Promise.allSettled([p1, p2, p3])
+
+.then((results) => {
+    console.log(results);
+});
+Output:
+
+[
+  { status: 'fulfilled', value: 'User Loaded' },
+  { status: 'rejected', reason: 'Order Failed' },
+  { status: 'fulfilled', value: 'Payment Loaded' }
+]
+Useful for bulk uploads, notifications and independent operations where every result matters.
+
+25. Promise.race()
+Settles with the first Promise to settle, whether fulfilled or rejected.
+
+const p1 = new Promise((resolve) => {
+    setTimeout(() => resolve("Server 1"), 3000);
+});
+
+const p2 = new Promise((resolve) => {
+    setTimeout(() => resolve("Server 2"), 1000);
+});
+
+Promise.race([p1, p2])
+
+.then((result) => {
+    console.log(result);
+});
+Output (after approximately 1 second):
+
+Server 2
+26. Promise.any()
+Returns the first successfully fulfilled Promise, ignoring individual rejections unless all reject.
+
+const p1 = Promise.reject("Server 1 Failed");
+
+const p2 = new Promise((resolve) => {
+    setTimeout(() => resolve("Server 2 Success"), 1000);
+});
+
+const p3 = Promise.reject("Server 3 Failed");
+
+Promise.any([p1, p2, p3])
+
+.then((result) => {
+    console.log(result);
+})
+
+.catch((error) => {
+    console.log(error);
+});
+Output:
+
+Server 2 Success
+If every Promise rejects, Promise.any() rejects with an AggregateError.
+
+Part 7 — Real-Time Promise Usage in MERN
+27. Real-Time API Call Using fetch()
+The fetch() API returns a Promise. We use .then() to process the HTTP response and .catch() to handle network or parsing failures.
+
+fetch("https://jsonplaceholder.typicode.com/users/1")
+
+.then((response) => {
+
+    if (!response.ok) {
+        throw new Error("HTTP Error: " + response.status);
+    }
+
+    return response.json();
+
+})
+
+.then((user) => {
+
+    console.log("ID:", user.id);
+    console.log("Name:", user.name);
+    console.log("Email:", user.email);
+
+})
+
+.catch((error) => {
+
+    console.log("Error:", error.message);
+
+})
+
+.finally(() => {
+
+    console.log("API Request Finished");
+
+});
+Example output when the request succeeds:
+
+ID: 1
+Name: Leanne Graham
+Email: Sincere@april.biz
+API Request Finished
+Important: fetch() does not automatically reject for HTTP 404 or 500. That's why we check response.ok.
+
+28. MongoDB Promise Example
+In a Node.js + Express + Mongoose backend, database methods such as find() return queries that can be awaited or used with .then().
+
+import Student from "../models/studentModel.js";
+
+export const getStudents = (req, res) => {
+
+    Student.find()
+
+    .then((students) => {
+
+        res.status(200).json({
+            message: "Students Fetched",
+            students
+        });
+
+    })
+
+    .catch((error) => {
+
+        res.status(500).json({
+            message: "Database Error"
+        });
+
+    });
+
+};
+This is an example of handling a database operation using Promise-style .then() and .catch().
+
+Part 8 — async and await
+29. What are async and await?
+async/await provides a cleaner way to work with Promises.
+
+async makes a function return a Promise.
+
+await waits for a Promise's outcome within an async function or supported module context.
+
+try...catch handles rejected Promises when awaited.
+
+Normal Promise
+const getData = () => {
+    return Promise.resolve("Data Loaded");
+};
+
+getData().then((result) => {
+    console.log(result);
+});
+Output:
+
+Data Loaded
+Using async/await
+const getData = () => {
+    return Promise.resolve("Data Loaded");
+};
+
+const displayData = async () => {
+
+    try {
+
+        const result = await getData();
+
+        console.log(result);
+
+    } catch (error) {
+
+        console.log(error.message);
+
+    }
+
+};
+
+displayData();
+Output:
+
+Data Loaded
+30. Real-Time Login Example
+const loginUser = (email, password) => {
+
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+
+            if (
+                email === "admin@gmail.com" &&
+                password === "12345"
+            ) {
+
+                resolve({
+                    id: 101,
+                    name: "Admin",
+                    role: "admin"
+                });
+
+            } else {
+
+                reject(new Error("Invalid Credentials"));
+
+            }
+
+        }, 1000);
+
+    });
+
+};
+
+const login = async () => {
+
+    try {
+
+        const user = await loginUser(
+            "admin@gmail.com",
+            "12345"
+        );
+
+        console.log("Login Success");
+        console.log("User:", user.name);
+        console.log("Role:", user.role);
+
+    } catch (error) {
+
+        console.log("Login Error:", error.message);
+
+    } finally {
+
+        console.log("Login Process Completed");
+
+    }
+
+};
+
+login();
+Output:
+
+Login Success
+User: Admin
+Role: admin
+Login Process Completed
+This is a simulated login example for learning; production login requires backend credential verification and secure password hashing.
+
+Part 9 — Interview Important Differences
+Callback vs Promise vs Async/Await
+Feature
+
+Callback
+
+Promise
+
+Async/Await
+
+Basic concept
+
+Function passed to another function
+
+Object representing eventual result
+
+Syntax for working with Promises
+
+Async support
+
+Yes
+
+Yes
+
+Yes
+
+Error handling
+
+Depends on API
+
+.catch()
+
+try...catch
+
+Chaining
+
+Nested functions or composition
+
+.then()
+
+Sequential await
+
+Readability
+
+Can become nested
+
+Generally cleaner
+
+Often most readable
+
+Example
+
+setTimeout()
+
+fetch()
+
+await fetch()
+
+What is an Error-First Callback?
+In traditional Node.js APIs, the first callback parameter represents an error and the second represents the successful result.
+
+import fs from "fs";
+
+fs.readFile("sample.txt", "utf8", (error, data) => {
+
+    if (error) {
+        console.log("Error:", error.message);
+        return;
+    }
+
+    console.log("File Data:", data);
+
+});
+If sample.txt contains:
+
+Welcome to Node.js
+Output:
+
+File Data: Welcome to Node.js
+=================================================================================================================================
+Day - 7 - Events - DoM
+
+Text
+Fullscreen
+2. What is the Fetch API?
+
+Interview Notes (2 paragraphs):
+
+The Fetch API is a built-in JavaScript interface used to make HTTP requests and communicate with a server. It supports methods such as GET, POST, PUT, PATCH, and DELETE. The fetch() function returns a Promise that resolves to a Response object.
+
+We commonly use Fetch API in React and JavaScript applications to retrieve or send data to backend APIs. We can handle the returned Promise using .then() and .catch() or using async and await. The response.json() method is asynchronous and returns another Promise that parses the response body as JSON.
+
+
+1. What is a Promise?
+
+Interview Notes (2 paragraphs):
+
+A Promise is a JavaScript object used to handle asynchronous operations. It represents the eventual success or failure of an operation, such as fetching data from an API, reading a file, or performing a database operation. A Promise helps avoid deeply nested callbacks and makes asynchronous code easier to manage.
+
+A Promise has three states: Pending, Fulfilled, and Rejected. When the operation succeeds, resolve() fulfills the Promise; when it fails, reject() rejects it. We handle successful results using .then(), errors using .catch(), and cleanup using .finally().
+
+4. What is async / await?
+
+Interview Notes (2 paragraphs):
+
+async and await are JavaScript features used to write Promise-based asynchronous code in a cleaner and more readable way. The async keyword is placed before a function to make it return a Promise. The await keyword waits for a Promise to settle and provides its fulfilled value, allowing asynchronous code to look similar to synchronous code.
+
+await pauses the execution of the current async function until the Promise settles, without blocking the entire JavaScript event loop. We usually use try...catch to handle errors and finally for cleanup operations. async / await is commonly used in API calls, database operations, authentication, and file uploads.
+
+6. GET, POST, PUT, PATCH, DELETE — Fetch Examples
+
+HTTP Method
+
+Purpose
+
+GET
+
+Retrieve data
+
+POST
+
+Create data
+
+PUT
+
+Replace/update a resource
+
+PATCH
+
+Partially update a resource
+
+DELETE
+
+Delete data
+
+
+
+
+
+Both approaches can handle rejected Promises. But fetch() does not automatically reject for HTTP 404 or 500 responses. Always check response.ok when HTTP errors should be treated as failures.
+Task
+01 What is a Promise?
+
+02 What are the three Promise states?
+
+03 What is the difference between resolve and reject?
+
+04 What is .then()?
+
+05What is .catch()?
+
+06What is .finally()?
+
+07What is fetch()?
+
+08Why do we use response.json()?
+
+
+
+09What is async?
+
+10What is await?
+
+11What is the difference between .then() and await?
+
+12Does fetch reject for 404?
+
+===================================================================================================================================
+Day 8 - DOM - Process
+
+Text
+Fullscreen
+JAVASCRIPT DOM – COMPLETE NOTES
+
+Document Object Model | Selectors | Properties | Methods | Events | DOM Manipulation
+1. WHAT IS DOM?
+DOM stands for Document Object Model. It is a programming interface provided by the browser that represents an HTML document as a tree of objects. Using JavaScript DOM, developers can access, modify, add, and delete HTML elements, change CSS styles, handle user events, and update webpage content dynamically without reloading the entire page.
+
+Example:
+
+HTML:
+
+<h1 id="title">Hello</h1>
+JavaScript:
+
+document.getElementById("title").innerText = "Welcome";
+Output:
+
+Welcome
+Here JavaScript accesses the HTML element and changes its text.
+
+2. WHY DO WE USE DOM?
+DOM allows JavaScript to interact with HTML and CSS.
+
+Main uses:
+
+Select HTML elements.
+
+Change text content.
+
+Change HTML content.
+
+Modify CSS properties.
+
+Add or remove HTML elements.
+
+Handle button clicks.
+
+Read form input values.
+
+Validate forms.
+
+Create dynamic lists and tables.
+
+Build interactive websites.
+
+3. DOM TREE STRUCTURE
+Consider the following HTML:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+</head>
+<body>
+
+    <h1>Hello JavaScript</h1>
+
+    <p>Welcome to DOM</p>
+
+</body>
+</html>
+DOM Tree:
+
+Document
+   |
+   html
+   |
+   |---- head
+   |       |
+   |       title
+   |
+   |---- body
+           |
+           |---- h1
+           |
+           |---- p
+Every HTML element is represented as a node in the DOM tree.
+
+Important DOM terms:
+
+Document: Represents the HTML document.
+
+Element: Represents an HTML tag.
+
+Node: Represents an item in the DOM tree.
+
+Parent: Element containing another element.
+
+Child: Element inside a parent.
+
+Sibling: Elements sharing the same parent.
+
+4. TYPES OF DOM SELECTORS
+DOM selectors are methods used to find HTML elements from the document. JavaScript provides different selectors based on ID, class name, tag name, name attribute, and CSS selector syntax.
+
+4.1 getElementById()
+Selects one HTML element using its unique ID.
+
+Syntax:
+
+document.getElementById("id");
+Example:
+
+<h1 id="heading">Hello</h1>
+
+<script>
+const heading = document.getElementById("heading");
+
+console.log(heading);
+</script>
+Return: Element or null.
+
+4.2 getElementsByClassName()
+Selects all elements having a particular class name.
+
+Syntax:
+
+document.getElementsByClassName("className");
+Example:
+
+<p class="student">Arun</p>
+<p class="student">Priya</p>
+
+<script>
+const students = document.getElementsByClassName("student");
+
+console.log(students[0].innerText);
+console.log(students[1].innerText);
+</script>
+Output:
+
+Arun
+Priya
+Return: Live HTMLCollection.
+
+4.3 getElementsByTagName()
+Selects elements based on their HTML tag name.
+
+Syntax:
+
+document.getElementsByTagName("tagName");
+Example:
+
+<p>React</p>
+<p>Node.js</p>
+<p>MongoDB</p>
+
+<script>
+const paragraphs = document.getElementsByTagName("p");
+
+console.log(paragraphs.length);
+</script>
+Output:
+
+3
+Return: Live HTMLCollection.
+
+4.4 getElementsByName()
+Selects elements using their name attribute.
+
+Syntax:
+
+document.getElementsByName("name");
+Example:
+
+<input type="radio" name="gender" value="Male">
+<input type="radio" name="gender" value="Female">
+
+<script>
+const genders = document.getElementsByName("gender");
+
+console.log(genders.length);
+</script>
+Output:
+
+2
+Return: NodeList.
+
+4.5 querySelector()
+Selects the first element matching a CSS selector.
+
+Syntax:
+
+document.querySelector("selector");
+Example:
+
+<h2 class="title">First Heading</h2>
+<h2 class="title">Second Heading</h2>
+
+<script>
+const heading = document.querySelector(".title");
+
+console.log(heading.innerText);
+</script>
+Output:
+
+First Heading
+Other examples:
+
+document.querySelector("#title");
+
+document.querySelector(".box");
+
+document.querySelector("p");
+
+document.querySelector("div p");
+
+document.querySelector("input[type='text']");
+Return: First matching Element or null.
+
+4.6 querySelectorAll()
+Selects all elements matching a CSS selector.
+
+Syntax:
+
+document.querySelectorAll("selector");
+Example:
+
+<p class="course">HTML</p>
+<p class="course">CSS</p>
+<p class="course">JavaScript</p>
+
+<script>
+const courses = document.querySelectorAll(".course");
+
+courses.forEach((course) => {
+    console.log(course.innerText);
+});
+</script>
+Output:
+
+HTML
+CSS
+JavaScript
+Return: Static NodeList.
+
+5. DIFFERENCE BETWEEN DOM SELECTORS
+Selector
+
+Selection
+
+Return Type
+
+getElementById()
+
+ID
+
+Element / null
+
+getElementsByClassName()
+
+Class
+
+HTMLCollection
+
+getElementsByTagName()
+
+Tag
+
+HTMLCollection
+
+getElementsByName()
+
+Name
+
+NodeList
+
+querySelector()
+
+First CSS match
+
+Element / null
+
+querySelectorAll()
+
+All CSS matches
+
+NodeList
+
+Important interview point:
+
+getElementsByClassName() and getElementsByTagName() return live HTMLCollections, which reflect DOM changes automatically.
+
+querySelectorAll() returns a static NodeList, which does not automatically include newly added matching elements.
+
+6. IMPORTANT DOM PROPERTIES
+DOM properties are used to read or modify the content, attributes, styles, and state of HTML elements.
+
+6.1 innerText
+Gets or sets the rendered text of an element.
+
+<h1 id="demo">Hello</h1>
+
+<script>
+document.getElementById("demo").innerText = "Welcome";
+</script>
+6.2 textContent
+Gets or sets the text content of an element, including text that may not be visually rendered.
+
+document.getElementById("demo").textContent = "JavaScript DOM";
+6.3 innerHTML
+Gets or sets the HTML markup inside an element.
+
+<div id="box"></div>
+
+<script>
+document.getElementById("box").innerHTML =
+    "<h2>Welcome to JavaScript</h2>";
+</script>
+Security: Never insert untrusted user input directly into innerHTML, because it can cause cross-site scripting (XSS).
+
+6.4 value
+Gets or sets the value of a form element.
+
+<input id="username" value="Arun">
+
+<script>
+const name = document.getElementById("username").value;
+
+console.log(name);
+</script>
+6.5 style
+Used to modify inline CSS styles.
+
+const title = document.getElementById("title");
+
+title.style.color = "red";
+title.style.backgroundColor = "yellow";
+title.style.fontSize = "30px";
+6.6 className
+Gets or sets the complete class attribute as a string.
+
+document.getElementById("box").className = "active";
+6.7 classList
+Used to add, remove, toggle, replace, and check CSS classes.
+
+const box = document.getElementById("box");
+
+box.classList.add("active");
+
+box.classList.remove("active");
+
+box.classList.toggle("active");
+
+box.classList.contains("active");
+
+box.classList.replace("old", "new");
+6.8 Other Important Properties
+Property
+
+Purpose
+
+id
+
+Gets or sets element ID
+
+className
+
+Gets or sets class string
+
+innerText
+
+Rendered text
+
+textContent
+
+Text content
+
+innerHTML
+
+HTML markup
+
+value
+
+Form input value
+
+checked
+
+Checkbox/radio state
+
+disabled
+
+Enable/disable form control
+
+src
+
+Image/script source
+
+href
+
+Link destination
+
+style
+
+Inline CSS styles
+
+children
+
+Child elements
+
+parentElement
+
+Parent element
+
+firstElementChild
+
+First child element
+
+lastElementChild
+
+Last child element
+
+nextElementSibling
+
+Next sibling element
+
+previousElementSibling
+
+Previous sibling element
+
+7. innerText vs textContent vs innerHTML
+<div id="demo">
+    Hello
+    <span style="display:none">Hidden</span>
+    <b>JavaScript</b>
+</div>
+JavaScript:
+
+const demo = document.getElementById("demo");
+
+console.log(demo.innerText);
+
+console.log(demo.textContent);
+
+console.log(demo.innerHTML);
+Explanation:
+
+innerText: Returns rendered text, generally excluding text hidden using display:none.
+
+textContent: Returns text content, including hidden text.
+
+innerHTML: Returns HTML markup including tags.
+
+For displaying user-provided text safely, prefer textContent.
+
+8. DOM ATTRIBUTE METHODS
+Attributes are values defined on HTML elements, such as id, class, src, href, and title.
+
+getAttribute()
+Reads an attribute.
+
+const image = document.getElementById("photo");
+
+console.log(image.getAttribute("src"));
+setAttribute()
+Adds or updates an attribute.
+
+image.setAttribute("src", "profile.jpg");
+removeAttribute()
+Removes an attribute.
+
+image.removeAttribute("title");
+hasAttribute()
+Checks whether an attribute exists.
+
+console.log(image.hasAttribute("src"));
+toggleAttribute()
+Adds or removes a boolean attribute depending on whether it already exists.
+
+document.getElementById("btn").toggleAttribute("disabled");
+9. DOM STYLING
+JavaScript can change CSS dynamically using the style property or classList.
+
+HTML:
+
+<h1 id="title">Hello JavaScript</h1>
+
+<button onclick="changeStyle()">Change Style</button>
+JavaScript:
+
+function changeStyle() {
+
+    const title = document.getElementById("title");
+
+    title.style.color = "white";
+
+    title.style.backgroundColor = "blue";
+
+    title.style.padding = "20px";
+
+    title.style.borderRadius = "10px";
+}
+Important: CSS properties written with hyphens usually use camelCase in JavaScript.
+
+background-color → backgroundColor
+
+font-size → fontSize
+
+border-radius → borderRadius
+10. DOM EVENTS
+DOM events are actions that occur in the browser, such as clicking a button, typing in an input, submitting a form, or moving the mouse.
+
+Common events:
+
+Event
+
+Purpose
+
+click
+
+Element clicked
+
+dblclick
+
+Double click
+
+input
+
+Input value changes
+
+change
+
+Committed value changes
+
+submit
+
+Form submitted
+
+keydown
+
+Keyboard key pressed
+
+keyup
+
+Keyboard key released
+
+mouseover
+
+Mouse enters element or descendant
+
+mouseout
+
+Mouse leaves element or descendant
+
+mouseenter
+
+Mouse enters element
+
+mouseleave
+
+Mouse leaves element
+
+focus
+
+Element receives focus
+
+blur
+
+Element loses focus
+
+DOMContentLoaded
+
+Initial HTML parsed
+
+Event Example
+<button id="btn">Click Me</button>
+
+<h2 id="result"></h2>
+
+<script>
+const button = document.getElementById("btn");
+
+button.addEventListener("click", function () {
+
+    document.getElementById("result").innerText =
+        "Button Clicked";
+
+});
+</script>
+11. THREE WAYS TO HANDLE EVENTS
+Method 1 – Inline Event
+<button onclick="showMessage()">Click</button>
+
+<script>
+function showMessage() {
+    alert("Hello");
+}
+</script>
+Method 2 – DOM Event Property
+const btn = document.getElementById("btn");
+
+btn.onclick = function () {
+    alert("Clicked");
+};
+Method 3 – addEventListener()
+const btn = document.getElementById("btn");
+
+btn.addEventListener("click", () => {
+    alert("Clicked");
+});
+Recommended: addEventListener() is generally preferred because it supports multiple listeners for the same event and provides more control.
+
+12. EVENT OBJECT
+The event object contains information about the event that occurred.
+
+<button id="btn">Click</button>
+
+<script>
+document.getElementById("btn")
+    .addEventListener("click", (event) => {
+
+        console.log(event.type);
+
+        console.log(event.target);
+
+        console.log(event.currentTarget);
+
+    });
+</script>
+Important event properties and methods:
+
+event.target – Element where the event originated.
+
+event.currentTarget – Element handling the event.
+
+event.type – Event name.
+
+event.preventDefault() – Prevents default browser behavior.
+
+event.stopPropagation() – Stops further event propagation.
+
+event.key – Keyboard key pressed.
+
+13. preventDefault()
+preventDefault() prevents the browser's default action for a cancelable event. It is commonly used to prevent a form from reloading or navigating the page on submission.
+
+<form id="myForm">
+
+    <input id="name" placeholder="Enter Name">
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+document.getElementById("myForm")
+    .addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+
+        console.log(name);
+
+    });
+</script>
+14. CREATE HTML ELEMENTS
+JavaScript can dynamically create HTML elements using document.createElement() and insert them into the DOM.
+
+createElement()
+const heading = document.createElement("h1");
+
+heading.textContent = "Welcome to DOM";
+
+document.body.appendChild(heading);
+appendChild()
+Adds a node as the last child of a parent.
+
+const list = document.getElementById("list");
+
+const item = document.createElement("li");
+
+item.textContent = "React";
+
+list.appendChild(item);
+append()
+Adds nodes or text at the end of an element.
+
+list.append("Node.js");
+prepend()
+Adds nodes or text at the beginning.
+
+list.prepend("MongoDB");
+before() and after()
+Inserts nodes or text before or after an element.
+
+const box = document.getElementById("box");
+
+box.before("Before Box");
+
+box.after("After Box");
+remove()
+Removes an element from the DOM.
+
+document.getElementById("box").remove();
+replaceWith()
+Replaces an element with another node or text.
+
+const oldElement = document.getElementById("old");
+
+const newElement = document.createElement("h2");
+
+newElement.textContent = "New Heading";
+
+oldElement.replaceWith(newElement);
+15. DOM TRAVERSING
+DOM traversing means navigating between parent, child, and sibling elements in the DOM tree.
+
+HTML:
+
+<div id="parent">
+
+    <p id="first">First</p>
+
+    <p id="second">Second</p>
+
+    <p id="third">Third</p>
+
+</div>
+JavaScript:
+
+const parent = document.getElementById("parent");
+
+const second = document.getElementById("second");
+
+// Parent element
+console.log(second.parentElement);
+
+// Child elements
+console.log(parent.children);
+
+// First child element
+console.log(parent.firstElementChild);
+
+// Last child element
+console.log(parent.lastElementChild);
+
+// Next sibling
+console.log(second.nextElementSibling);
+
+// Previous sibling
+console.log(second.previousElementSibling);
+Other useful methods:
+
+second.closest("#parent");
+
+parent.contains(second);
+
+second.matches("p");
+closest() – Finds the nearest matching ancestor, including the element itself.
+
+contains() – Checks whether a node is contained inside another.
+
+matches() – Checks whether an element matches a CSS selector.
+
+16. HTMLCollection vs NodeList
+HTMLCollection is an array-like collection of elements, commonly returned by methods such as getElementsByClassName(). NodeList is a collection of nodes returned by methods such as querySelectorAll().
+
+HTMLCollection
+
+NodeList
+
+Commonly live
+
+Can be live or static
+
+Contains elements
+
+Can contain different node types
+
+No direct forEach() method
+
+Supports forEach() in modern browsers
+
+Can use indexed access
+
+Can use indexed access
+
+Example:
+
+const items = document.getElementsByClassName("item");
+
+Array.from(items).forEach((item) => {
+    console.log(item.innerText);
+});
+17. EVENT BUBBLING
+Event bubbling means an event generally travels from the target element upward through its ancestor elements.
+
+<div id="parent">
+
+    <button id="child">Click</button>
+
+</div>
+
+<script>
+document.getElementById("parent")
+    .addEventListener("click", () => {
+
+        console.log("Parent Clicked");
+
+    });
+
+document.getElementById("child")
+    .addEventListener("click", () => {
+
+        console.log("Child Clicked");
+
+    });
+</script>
+Clicking the child button produces:
+
+Child Clicked
+Parent Clicked
+To stop propagation:
+
+event.stopPropagation();
+18. EVENT CAPTURING
+Event capturing is the phase where an event travels from outer ancestors toward the target element.
+
+parent.addEventListener("click", () => {
+    console.log("Parent");
+}, true);
+Passing true enables capture-phase handling.
+
+Event phases:
+
+Capturing
+    ↓
+Target
+    ↓
+Bubbling
+19. EVENT DELEGATION
+Event delegation is a technique where one event listener is attached to a parent element to handle events from its child elements. It is useful for dynamically generated lists, tables, and buttons.
+
+<ul id="list">
+
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+
+</ul>
+
+<script>
+document.getElementById("list")
+    .addEventListener("click", (event) => {
+
+        if (event.target.matches("li")) {
+
+            alert(event.target.innerText);
+
+        }
+
+    });
+</script>
+20. COMPLETE DOM CRUD EXAMPLE
+DOM CRUD means creating, reading, updating, and deleting elements or displayed data in the browser. This example manages a student list in memory; it does not save data to a backend database.
+
+Copy the following complete code into an index.html file and open it in the browser.
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DOM CRUD</title>
+</head>
+
+<body>
+
+    <h1>Student Management</h1>
+
+    <input
+        type="text"
+        id="studentName"
+        placeholder="Enter Student Name"
+    >
+
+    <button id="addBtn">Add Student</button>
+
+    <ul id="studentList"></ul>
+
+    <script>
+
+        const input = document.getElementById("studentName");
+
+        const addBtn = document.getElementById("addBtn");
+
+        const studentList = document.getElementById("studentList");
+
+
+        // CREATE
+
+        addBtn.addEventListener("click", () => {
+
+            const name = input.value.trim();
+
+            if (name === "") {
+                alert("Enter Student Name");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            const span = document.createElement("span");
+
+            span.textContent = name + " ";
+
+            const editBtn = document.createElement("button");
+
+            editBtn.textContent = "Edit";
+
+            const deleteBtn = document.createElement("button");
+
+            deleteBtn.textContent = "Delete";
+
+
+            // UPDATE
+
+            editBtn.addEventListener("click", () => {
+
+                const updatedName = prompt(
+                    "Update Student Name",
+                    span.textContent.trim()
+                );
+
+                if (updatedName !== null && updatedName.trim() !== "") {
+
+                    span.textContent = updatedName.trim() + " ";
+
+                }
+
+            });
+
+
+            // DELETE
+
+            deleteBtn.addEventListener("click", () => {
+
+                li.remove();
+
+            });
+
+
+            // READ / DISPLAY
+
+            li.append(span, editBtn, deleteBtn);
+
+            studentList.appendChild(li);
+
+            input.value = "";
+
+        });
+
+    </script>
+
+</body>
+</html>
+Concepts used:
+
+getElementById()
+
+value
+
+trim()
+
+addEventListener()
+
+createElement()
+
+textContent
+
+append()
+
+appendChild()
+
+remove()
+
+21. IMPORTANT DOM INTERVIEW QUESTIONS AND ANSWERS
+Q1. What is DOM?
+
+DOM stands for Document Object Model. It represents an HTML document as a tree of objects that JavaScript can access and modify.
+
+Q2. What is the difference between DOM and HTML?
+
+HTML defines the structure of a webpage, while the DOM is the browser's object representation of the document that JavaScript can manipulate.
+
+Q3. What is querySelector()?
+
+It returns the first element matching a CSS selector.
+
+Q4. What is querySelectorAll()?
+
+It returns a static NodeList containing all matching elements.
+
+Q5. What is the difference between innerText and innerHTML?
+
+innerText deals with rendered text, while innerHTML deals with HTML markup.
+
+Q6. What is addEventListener()?
+
+It attaches an event handler to an element without replacing other listeners for the same event.
+
+Q7. What is event bubbling?
+
+Event bubbling is the propagation of an event from the target toward ancestor elements.
+
+Q8. What is event delegation?
+
+Event delegation handles child events through a listener on a parent element.
+
+Q9. What is preventDefault()?
+
+It prevents the default browser action of a cancelable event.
+
+Q10. What is createElement()?
+
+It creates a new HTML element in memory that can be inserted into the DOM.
+
+Q11. What is the difference between append() and appendChild()?
+
+append() accepts nodes and strings, while appendChild() accepts a node and returns the appended node.
+
+Q12. What is classList?
+
+classList provides methods for managing an element's CSS classes.
+
+Q13. What is DOM traversing?
+
+DOM traversing means navigating between parent, child, and sibling nodes or elements.
+
+Q14. What is the difference between NodeList and HTMLCollection?
+
+Both are array-like collections. HTMLCollection contains elements and is commonly live, while NodeList may contain different node types and may be live or static.
+
+Q15. What is the difference between JavaScript DOM and React DOM?
+
+JavaScript DOM manipulation directly changes browser elements. React uses declarative rendering and reconciliation to manage UI updates based on component state and props.
+
+22. DOM PRACTICE TASKS
+Task 1 – Change Text
+Create an h1 element and a button. When clicking the button, change the heading text using getElementById() and innerText.
+
+Task 2 – Change Background Color
+Create three buttons: Red, Green and Blue. Clicking each button should change the webpage background color using the style property.
+
+Task 3 – Show and Hide Password
+Create a password input and a Show/Hide button. Use DOM properties to toggle the input type between password and text.
+
+Task 4 – Student List
+Create an input and Add button. Add entered student names as new li elements using createElement() and appendChild().
+
+Task 5 – Delete List Items
+Create a list of student names with Delete buttons. Clicking Delete should remove only the corresponding student.
+
+Task 6 – Form Validation
+Create a form with Name, Email and Password fields. Use value, trim() and preventDefault() to validate the fields before submission.
+
+Task 7 – Search Filter
+Create a list of products and a search input. Use the input event and DOM selectors to display only matching products.
+
+Task 8 – Counter
+Create Increase, Decrease and Reset buttons. Update a displayed counter using JavaScript and DOM manipulation.
+
+Task 9 – Theme Toggle
+Create a Light/Dark theme button. Use classList.toggle() to change the page theme.
+
+Task 10 – DOM CRUD
+Create a student management page with Add, Display, Edit and Delete functionality using JavaScript DOM methods.
+
+23. QUICK REVISION – IMPORTANT DOM METHODS
+DOM SELECTORS
+---------------------------
+getElementById()
+getElementsByClassName()
+getElementsByTagName()
+getElementsByName()
+querySelector()
+querySelectorAll()
+
+
+DOM PROPERTIES
+---------------------------
+innerText
+textContent
+innerHTML
+value
+style
+className
+classList
+checked
+disabled
+src
+href
+
+
+DOM ATTRIBUTES
+---------------------------
+getAttribute()
+setAttribute()
+removeAttribute()
+hasAttribute()
+toggleAttribute()
+
+
+DOM ELEMENT METHODS
+---------------------------
+createElement()
+appendChild()
+append()
+prepend()
+before()
+after()
+remove()
+replaceWith()
+cloneNode()
+
+
+DOM TRAVERSING
+---------------------------
+parentElement
+children
+firstElementChild
+lastElementChild
+nextElementSibling
+previousElementSibling
+closest()
+contains()
+matches()
+
+
+DOM EVENTS
+---------------------------
+addEventListener()
+removeEventListener()
+click
+input
+change
+submit
+keydown
+keyup
+mouseover
+mouseout
+mouseenter
+mouseleave
+focus
+blur
+
+
+EVENT OBJECT
+---------------------------
+event.target
+event.currentTarget
+event.type
+event.key
+event.preventDefault()
+event.stopPropagation()
+
+
+IMPORTANT CONCEPTS
+---------------------------
+DOM Tree
+Nodes and Elements
+HTMLCollection
+NodeList
+Event Bubbling
+Event Capturing
+Event Delegation
+Dynamic Element Creation
+DOM CRUD
+Form Validation
+Final Interview Definition
+JavaScript DOM is a browser-provided programming interface that represents HTML documents as a tree of objects. It allows JavaScript to dynamically access and manipulate elements, content, attributes, styles and events, making webpages interactive.
+
+Learning Order:
+
+DOM Introduction → DOM Tree → Selectors → Properties → Attributes → Styling → Events → Event Object → Creating Elements → DOM Traversing → Event Bubbling → Event Delegation → DOM CRUD → Form Validation.
