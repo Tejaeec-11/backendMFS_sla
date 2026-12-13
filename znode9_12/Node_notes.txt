@@ -202,7 +202,7 @@ require("node:fs").readFileSync("notes.txt", "utf8")
 Engine vs runtime: Chrome and Node.js both use the V8 engine to execute JavaScript. Chrome provides browser APIs like document. Node.js provides APIs like fs for working with files.
 
 Interview answer: “A runtime is the environment in which a program executes. Node.js is a JavaScript runtime that uses V8 to run JavaScript outside the browser and provides APIs for tasks like file handling and networking.”
-===================================================================================================================
+=======================================================================================================================================================================
 Day 2 - Node js - File - Path - OS
 
 Notes
@@ -445,4 +445,674 @@ Run node os-demo.js. The output depends on your machine. On Windows, os.platform
 
 Interview question · What is the difference between process and os?
 process.pid tells you the ID of the running Node.js program. os.hostname() tells you the name of the machine running it. For memory, process.memoryUsage() reports memory used by the Node.js process, while os.totalmem() reports total system memory.
-===================================================================================================================
+====================================================================================================================================================================================
+Day 3 - Express Server SetUp
+
+Notes
+Fullscreen
+Express.js and Nodemon · Backend Notes
+
+Node.js is the runtime that executes your JavaScript. Express.js is a web framework that runs on Node.js and handles routing and middleware. Nodemon is a development tool that restarts your Node.js server when you change a file. nodejs.org
+
+1. What is Express.js?
+Express is a minimal web framework for building web servers and APIs. It gives you a standard way to register routes, access request data, run middleware, and send responses. In a MERN app, React can send an HTTP request to Express, and an Express handler can read from MongoDB and return JSON. Express.js
+
+Tamil-la Node.js namma backend JavaScript code-ah run pannum. Express-la /students maadhiri URL-ku enna response anuppanum, request-ku munnadi enna checks run aaganum-nu define pannuvom.
+
+2. Why use Express with Node.js?
+In interviews, “Why Express over Node.js?” usually means “Why use Express instead of building the server directly with Node’s node:http module?” Both approaches run on Node.js. The difference is how much HTTP application code you write yourself. Node.js Learn
+
+Backend task
+
+With node:http
+
+With Express
+
+Match a route
+
+Check the request method and URL yourself
+
+app.get("/students", handler)
+
+Parse a JSON request body
+
+Collect request stream chunks and parse the result
+
+Register express.json() and read req.body
+
+Send JSON
+
+Set the content type and serialize the data
+
+res.json(data)
+
+Reuse logging or authentication checks
+
+Compose and call your own handler functions
+
+Register middleware with app.use() or attach it to selected routes
+
+Handle errors consistently
+
+Build your own error-handling flow
+
+Register error middleware with (err, req, res, next)
+
+What are the disadvantages?
+Using node:http directly for a growing API: You write and maintain more code for routing, body parsing, reusable checks, and response formatting. For a small server with one or two responses, that can still be straightforward. Node.js Learn
+
+Node.js runtime limitation: A long synchronous operation or CPU-heavy JavaScript on the main thread can delay other requests. Express runs on the same runtime, so it shares that limitation. nodejs.org
+
+Express trade-off: Express adds a project dependency, and your team still chooses the folder layout, database integration, authentication, and validation approach. Its routing and middleware give you a starting point for those decisions. Express.js
+
+Tamil-la node:http-la method, URL, request body ellathayum namma handle pannuvom. Express use pannina common HTTP work-ku ready-made methods kidaikkum. App logic mela focus panna mudiyum.
+
+3. Express is a framework. Why does it look like a library?
+You install Express through npm and import it as a package. That part looks like using a library. The framework part becomes clear when a request arrives. You register your functions with app.use() and app.get(), then Express decides which registered functions to call and in what order. This is an example of inversion of control. Express.js
+
+Example
+
+Who calls the function?
+
+path.join("reports", "os-details.txt")
+
+Your code calls the utility whenever it needs a path
+
+app.get("/students", getStudents)
+
+Your code registers getStudents. Express calls it when a matching request reaches the route
+
+Framework-ku folder structure compulsory-ah?
+Express provides a request-handling structure through routes and middleware. Your team chooses the project folder structure. A small app can live in index.js. A larger app can separate responsibilities into folders like these. Express.js
+
+File or folder
+
+Responsibility
+
+index.js
+
+Configure the app, mount routes, and start the server
+
+routes/
+
+Map HTTP methods and paths to handlers
+
+controllers/
+
+Read the request and send the response
+
+services/
+
+Apply business rules such as checking whether a student can enrol
+
+models/
+
+Define data models when using a tool such as Mongoose
+
+middleware/
+
+Keep reusable request logic such as logging or authentication
+
+Interview answer: “Express is a minimal web framework for Node.js. I register routes and middleware, and Express invokes the matching handlers during the request-response cycle. It gives the application a standard way to handle HTTP requests while leaving the folder structure to the team.”
+
+4. Important Express features
+Feature
+
+What it does
+
+Real project use
+
+Routing
+
+Matches an HTTP method and path using app.get(), app.post(), and similar methods
+
+GET /students reads students. POST /students registers one
+
+Middleware
+
+Runs reusable logic in the request pipeline
+
+Log requests, check authentication, or validate input
+
+Request helpers
+
+Exposes route parameters, query parameters, and parsed request body data
+
+req.params.id, req.query.search, req.body.name
+
+Body parsing
+
+express.json() parses JSON bodies. express.urlencoded() parses URL-encoded form bodies
+
+Receive data from a React registration form
+
+Response helpers
+
+Provides res.send(), res.json(), and res.status()
+
+Return res.status(201).json(student) after creation
+
+Modular routing
+
+express.Router() groups related routes
+
+Mount student routes under /students and course routes under /courses
+
+Static file serving
+
+express.static() serves files from a folder
+
+Serve public images, CSS, or JavaScript
+
+Centralized error handling
+
+Error middleware handles errors passed through the pipeline
+
+Log internal errors and return a consistent response to the frontend
+
+Middleware flow · A request comes in → the logger runs → next() passes control forward → the matching route runs → the route sends a response. Middleware can also end the request itself. For example, an authentication check can send a 401 response before the route runs. Register middleware before the routes that need it. Express.js
+
+5. Mini Express server · Student list
+Step 1 · Set up the project
+Express 5 requires Node.js 18 or newer. To run the .env command used below, use Node.js 20.6 or newer. Express.js
+
+mkdir express-demo
+cd express-demo
+npm init -y
+npm pkg set type=module
+npm install express
+.env
+
+PORT=5000
+Step 2 · Create index.js
+import express from "express";
+
+const app = express();
+const port = Number(process.env.PORT || 5000);
+
+const students = [
+  { id: 1, name: "Arun" },
+  { id: 2, name: "Priya" },
+];
+
+// Middleware runs before the routes below.
+app.use((req, res, next) => {
+  console.log(`${req.method} ${req.path}`);
+  next();
+});
+
+app.get("/", (req, res) => {
+  res.send("Express server is running");
+});
+
+app.get("/students", (req, res) => {
+  res.json(students);
+});
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
+Step 3 · Run it
+node --env-file=.env index.js
+Open http://localhost:5000 to see the welcome message.
+
+Open http://localhost:5000/students to see the student array as JSON. The terminal logs GET /students.
+
+6. What is Nodemon? How do we use it?
+Nodemon watches project files and restarts the Node.js process when it detects a change. Install it as a development dependency so the team can run the same command during development. npm
+
+Tamil-la node index.js use pannumbodhu code change panna server-ah stop panni marubadiyum start pannuvom. Nodemon use pannina file save pannumbodhe server automatic-ah restart aagum. Response change-ah paakka browser-ah refresh pannunga.
+
+Install and configure
+Run these commands in the same project folder. If the server from Step 3 is still running, stop it with Ctrl+C before starting nodemon.
+
+npm install -D nodemon
+npm pkg set 'scripts.start=node --env-file=.env index.js'
+npm pkg set 'scripts.dev=nodemon --exec "node --env-file=.env" index.js'
+The script commands above use shell quoting for Bash or PowerShell. If you use Windows Command Prompt, add these entries directly inside the existing "scripts" object in package.json.
+
+{
+  "start": "node --env-file=.env index.js",
+  "dev": "nodemon --exec \"node --env-file=.env\" index.js"
+}
+Command
+
+What happens
+
+npm run dev
+
+Starts the server under nodemon and restarts it when watched files change
+
+npm start
+
+Starts the server normally with Node.js
+=======================================================================================================================================================================
+SPL Class Test 12-12-2026
+Test
+1. What is Node.js? What are its main features?
+
+2. Is Node.js a programming language, framework, or runtime environment?
+
+3. What is the difference between synchronous and asynchronous programming in Node.js?
+
+4. What is the Event Loop in Node.js?
+
+5. What is NPM? What is the purpose of package.json and package-lock.json?
+
+6. What is Express.js? Why do we use Express.js instead of plain Node.js for backend development?
+
+7. What is middleware in Express.js? What is the purpose of next()?
+
+8. What is the difference between req.body, req.params, and req.query?
+
+9. What is REST API? Explain the GET, POST, PUT, PATCH, and DELETE methods.
+
+10. What is MVC architecture? Explain the responsibilities of Model, View, Controller, and Routes.
+
+ANSWER
+Node.js & Express.js – Test Answers
+Simple English explanations with definitions, differences, examples, and important interview points.
+1. What is Node.js? What are its main features?
+Node.js is an open-source, cross-platform JavaScript runtime environment. It allows us to run JavaScript outside the browser, mainly for backend development.
+
+Main features:
+1. Asynchronous: Executes tasks without waiting for every task to finish.
+2. Non-blocking I/O: Does not block other operations while waiting for file or network operations.
+3. Single-threaded: Uses a main JavaScript thread to execute callbacks and JavaScript code.
+4. Event-driven: Uses events to handle operations.
+5. Fast: Uses Google's V8 JavaScript engine.
+6. Cross-platform: Works on Windows, Linux, and macOS.
+Example:
+console.log("Hello Node.js");
+
+
+Exam point: Node.js is mainly used for backend development and building APIs.
+2. Is Node.js a programming language, framework, or runtime environment?
+Node.js is a runtime environment.
+- Programming language → JavaScript
+- Runtime environment → Node.js
+- Framework → Express.js
+Explanation:
+
+JavaScript is the language we write code in. Node.js provides the environment to execute JavaScript outside the browser. Express.js is a framework used to build backend applications easily.
+
+Remember:
+
+JavaScript → Language
+
+Node.js → Runtime Environment
+
+Express.js → Framework
+3. What is the difference between synchronous and asynchronous programming in Node.js?
+Synchronous: Executes code line by line. Each operation waits for the previous operation to finish.
+
+Asynchronous: Allows other operations to continue while waiting for an operation to complete.
+Synchronous	Asynchronous
+Blocking	Usually non-blocking
+Waits for completion	Does not wait in the same way
+Executes step by step	Allows other work to continue
+Can reduce performance for I/O tasks	Better for handling I/O tasks
+
+Synchronous example:
+import fs from "node:fs";
+
+console.log("Start");
+
+const data = fs.readFileSync("student.txt", "utf-8");
+
+console.log(data);
+
+console.log("End");
+
+
+Asynchronous example:
+import fs from "node:fs";
+
+console.log("Start");
+
+fs.readFile("student.txt", "utf-8", (err, data) => {
+    if (err) {
+        console.log(err);
+    } else {
+        console.log(data);
+    }
+});
+
+console.log("End");
+
+
+Output order (asynchronous example):
+Start
+End
+File content
+
+
+Exam point: Synchronous operations block execution; asynchronous operations allow other work to continue while waiting for I/O.
+4. What is the Event Loop in Node.js?
+The Event Loop is a mechanism in Node.js that helps handle asynchronous operations.
+
+It checks whether callbacks are ready to execute and schedules them when the main JavaScript call stack is available.
+
+Example:
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Timer");
+}, 2000);
+
+console.log("End");
+
+
+Output:
+Start
+End
+Timer
+
+
+How it works:
+1. Executes console.log("Start").
+2. Registers the timer.
+3. Executes console.log("End").
+4. After the timer finishes, its callback becomes ready.
+5. The Event Loop allows the callback to execute when the call stack is available.
+Exam point: The Event Loop helps Node.js handle asynchronous, non-blocking operations.
+5. What is NPM? What is the purpose of package.json and package-lock.json?
+NPM (Node Package Manager) is a package manager used to install and manage packages in Node.js projects.
+
+Example:
+npm install express
+
+
+package.json:
+- Contains project information.
+- Stores project name and version.
+- Stores dependencies.
+- Stores scripts such as start and dev.
+Example:
+{
+  "name": "myproject",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0"
+  }
+}
+
+
+package-lock.json:
+- Stores the exact installed dependency versions.
+- Maintains dependency details.
+- Helps install consistent versions across different systems.
+package.json	package-lock.json
+Project information	Exact dependency installation details
+Stores dependency version ranges	Stores resolved versions
+Usually edited by developers	Automatically managed by npm
+
+Exam point: package.json manages project configuration, while package-lock.json locks dependency versions.
+6. What is Express.js? Why do we use Express.js instead of plain Node.js for backend development?
+Express.js is a lightweight web framework built on Node.js. It helps us create web servers and REST APIs easily.
+
+Why use Express.js?
+1. Easy routing.
+2. Middleware support.
+3. Easy request and response handling.
+4. Simple API development.
+5. Less code compared to plain Node.js HTTP handling.
+Plain Node.js example:
+import http from "node:http";
+
+const server = http.createServer((req, res) => {
+    res.end("Welcome");
+});
+
+server.listen(3000);
+
+
+Express.js example:
+import express from "express";
+
+const app = express();
+
+app.get("/", (req, res) => {
+    res.send("Welcome");
+});
+
+app.listen(3000);
+
+
+Exam point: Express.js simplifies backend development by providing routing and middleware functionality.
+7. What is middleware in Express.js? What is the purpose of next()?
+Middleware is a function that executes between receiving a request and sending a response.
+
+It can access:
+- req → Request
+- res → Response
+- next → Passes control to the next middleware.
+Example:
+import express from "express";
+
+const app = express();
+
+app.use((req, res, next) => {
+    console.log("Middleware executed");
+
+    next();
+});
+
+app.get("/", (req, res) => {
+    res.send("Welcome");
+});
+
+app.listen(3000);
+
+
+What is next()?
+
+next() passes control to the next middleware function or matching route handler.
+
+Without calling next() or sending a response, the request may remain pending.
+
+Uses of middleware:
+1. Authentication.
+2. Logging.
+3. Error handling.
+4. Parsing JSON data.
+Exam point: Middleware processes requests before they reach the final route handler.
+8. What is the difference between req.body, req.params, and req.query?
+These three are used to receive data from the client.
+Property	Purpose	Example
+req.body	Gets data from request body	POST form data
+req.params	Gets values from URL parameters	/users/10
+req.query	Gets values from URL query string	/users?name=Arun
+
+1. req.body
+
+Used to receive data sent in the request body.
+app.use(express.json());
+
+app.post("/users", (req, res) => {
+    console.log(req.body);
+    res.send("User Added");
+});
+
+
+Example JSON:
+{
+  "name": "Arun",
+  "age": 22
+}
+
+
+2. req.params
+
+Used to get values from the URL path.
+app.get("/users/:id", (req, res) => {
+    console.log(req.params.id);
+    res.send("User Details");
+});
+
+
+URL:
+http://localhost:3000/users/10
+
+
+Output:
+10
+
+
+3. req.query
+
+Used to get values from the URL query string.
+app.get("/users", (req, res) => {
+    console.log(req.query.name);
+    res.send("User Search");
+});
+
+
+URL:
+http://localhost:3000/users?name=Arun
+
+
+Output:
+Arun
+
+
+Easy trick to remember:
+- Body → Data inside request.
+- Params → Values in URL path.
+- Query → Values after ? in URL.
+9. What is REST API? Explain GET, POST, PUT, PATCH, and DELETE methods.
+REST API stands for Representational State Transfer Application Programming Interface.
+
+It is a way for clients and servers to communicate using HTTP methods.
+
+For example, a React frontend communicates with a Node.js backend through REST APIs.
+
+HTTP methods:
+Method	Purpose	Example
+GET	Retrieve data	Get all students
+POST	Create new data	Add student
+PUT	Replace existing data	Replace student details
+PATCH	Partially update data	Update student email
+DELETE	Delete data	Delete student
+
+Examples in Express.js:
+// GET
+app.get("/students", (req, res) => {
+    res.send("Get Students");
+});
+
+// POST
+app.post("/students", (req, res) => {
+    res.send("Add Student");
+});
+
+// PUT
+app.put("/students/:id", (req, res) => {
+    res.send("Replace Student");
+});
+
+// PATCH
+app.patch("/students/:id", (req, res) => {
+    res.send("Update Student Partially");
+});
+
+// DELETE
+app.delete("/students/:id", (req, res) => {
+    res.send("Delete Student");
+});
+
+
+Exam point:
+
+GET → Read
+
+POST → Create
+
+PUT → Full Update
+
+PATCH → Partial Update
+
+DELETE → Remove
+10. What is MVC architecture? Explain the responsibilities of Model, View, Controller, and Routes.
+MVC stands for Model View Controller.
+
+It is a software architecture pattern used to organize backend applications into separate responsibilities.
+
+It makes code easier to understand, maintain, and manage.
+
+Four responsibilities:
+Routes
+
+Receives the API request and directs it to the controller.
+
+
+Controller
+
+Handles request logic and communicates with the Model.
+
+
+Model
+
+Handles data and database operations.
+
+
+View / Response
+
+Displays or returns the result to the client.
+
+
+1. Model
+- Handles database operations.
+- Stores and retrieves data.
+- Communicates with the database.
+2. View
+- Handles the user interface.
+- Displays data to users.
+- In a REST API backend, the frontend (such as React) commonly acts as the View.
+3. Controller
+- Handles application logic.
+- Receives request data.
+- Calls Model functions.
+- Sends responses.
+4. Routes
+- Defines API endpoints.
+- Specifies HTTP methods.
+- Connects routes to controllers.
+Example folder structure:
+backend/
+│
+├── models/
+│   └── studentModel.js
+│
+├── views/
+│
+├── controllers/
+│   └── studentController.js
+│
+├── routes/
+│   └── studentRoutes.js
+│
+├── index.js
+└── package.json
+
+
+Exam point: MVC separates application responsibilities, making backend code organized and maintainable.
+
+Quick Revision – All 10 Questions
+No.	Topic	Important keyword
+1	Node.js	JavaScript runtime
+2	Node.js type	Runtime environment
+3	Sync vs Async	Blocking vs Non-blocking
+4	Event Loop	Async operations
+5	NPM	Package management
+6	Express.js	Backend framework
+7	Middleware	next()
+8	Request data	Body, Params, Query
+9	REST API	GET, POST, PUT, PATCH, DELETE
+10	MVC	Model, View, Controller, Routes
+==========================================================================================================================================================================
