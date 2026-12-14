@@ -1116,3 +1116,726 @@ No.	Topic	Important keyword
 9	REST API	GET, POST, PUT, PATCH, DELETE
 10	MVC	Model, View, Controller, Routes
 ==========================================================================================================================================================================
+Day 4 - Route - Controller - Cors - Json
+
+Notes
+Node.js & Express.js – Routes, Types of Routes, Route Mounting, Controller, API, Endpoint & Separator
+
+Let's understand each concept step by step with simple examples. These are important topics for Node.js backend development and interviews.
+
+1. What is a Route?
+A Route is a path or URL used to identify which request should be handled by the server.
+
+When a user sends a request from the frontend, Express checks the route and executes the corresponding function.
+
+Example: When a user opens /users, the server can return all user details.
+
+Syntax:
+
+app.get("/users", (req, res) => {
+    res.send("All Users");
+});
+Here:
+
+app – Express application.
+
+get() – HTTP request method.
+
+/users – Route path.
+
+req – Request from the client.
+
+res – Response from the server.
+
+2. Types of Routes (HTTP Methods)
+Express supports different HTTP methods. Each method is used for a particular operation.
+
+Method
+
+Purpose
+
+Example
+
+GET
+
+Read / Fetch data
+
+Get all users
+
+POST
+
+Create new data
+
+Register user
+
+PUT
+
+Update complete data
+
+Update user
+
+PATCH
+
+Update partial data
+
+Update username
+
+DELETE
+
+Delete data
+
+Delete user
+
+Syntax:
+
+// GET - Read
+app.get("/users", (req, res) => {
+    res.send("Get Users");
+});
+
+// POST - Create
+app.post("/users", (req, res) => {
+    res.send("Create User");
+});
+
+// PUT - Update
+app.put("/users/:id", (req, res) => {
+    res.send("Update User");
+});
+
+// PATCH - Partial Update
+app.patch("/users/:id", (req, res) => {
+    res.send("Update User Name");
+});
+
+// DELETE - Delete
+app.delete("/users/:id", (req, res) => {
+    res.send("Delete User");
+});
+Interview point: GET retrieves data, POST creates data, PUT replaces a resource, PATCH modifies part of a resource, and DELETE removes a resource.
+
+3. What is API?
+API stands for Application Programming Interface.
+
+An API acts as a communication bridge between two applications.
+
+For example, imagine a React frontend and a Node.js backend.
+
+React sends a request to the backend.
+
+Express receives the request.
+
+Backend processes the request.
+
+Backend sends a response.
+
+React displays the response to the user.
+
+REST APIs — Beginner Friendly Guide | by Swastik Sharma | Medium
+
+medium.com
+
+Example:
+
+app.get("/api/users", (req, res) => {
+    res.json([
+        { id: 1, name: "Ravi" },
+        { id: 2, name: "Kumar" }
+    ]);
+});
+Here, /api/users is an API route that returns user data in JSON format.
+
+Remember:
+
+API = Communication interface.
+
+Route = Path used to handle a request.
+
+Endpoint = Specific API address where a client sends a request.
+
+4. What is an Endpoint?
+An Endpoint is a specific URL and HTTP method through which a client accesses a particular API resource or operation.
+
+Example:
+
+GET    /api/users
+POST   /api/users
+GET    /api/users/10
+PUT    /api/users/10
+DELETE /api/users/10
+These are different endpoints.
+
+Endpoint
+
+Purpose
+
+GET /api/users
+
+Get all users
+
+POST /api/users
+
+Create a user
+
+GET /api/users/10
+
+Get user with ID 10
+
+PUT /api/users/10
+
+Update user 10
+
+DELETE /api/users/10
+
+Delete user 10
+
+Important interview question: What is the difference between Route and Endpoint?
+
+Route is the path and request handling configuration in the backend.
+
+Endpoint is the specific API access point, identified by its HTTP method and URL.
+
+5. What is Route Mounting?
+Route mounting means connecting an external route file to the main Express application using app.use().
+
+Why do we use it?
+
+If we write all routes inside server.js, the code becomes lengthy and difficult to maintain.
+
+So, we separate routes into individual files and connect them to the main application.
+
+Step 1: Project Structure
+
+Backend/
+│
+├── routes/
+│   └── userRoutes.js
+│
+├── controllers/
+│   └── userController.js
+│
+└── server.js
+Step 2: Create userRoutes.js
+
+import express from "express";
+
+const router = express.Router();
+
+router.get("/", (req, res) => {
+    res.send("All Users");
+});
+
+router.post("/", (req, res) => {
+    res.send("Create User");
+});
+
+export default router;
+Here:
+
+express.Router() creates a separate router.
+
+router.get() defines a GET route.
+
+router.post() defines a POST route.
+
+export default router exports the routes.
+
+Step 3: Mount the Route in server.js
+
+import express from "express";
+import userRoutes from "./routes/userRoutes.js";
+
+const app = express();
+
+app.use("/api/users", userRoutes);
+
+app.listen(5000, () => {
+    console.log("Server running on port 5000");
+});
+How does mounting work?
+
+server.js
+
+Main application
+
+app.use("/api/users", userRoutes)
+
+userRoutes.js
+
+router.get("/")
+
+router.post("/")
+
+Final API Endpoints
+
+GET /api/users
+
+POST /api/users
+
+The mounted prefix /api/users combines with the route path /.
+
+For example:
+
+app.use("/api/users", userRoutes);
+
+router.get("/", (req, res) => {
+    res.send("All Users");
+});
+Final endpoint:
+
+GET http://localhost:5000/api/users
+6. What is a Controller?
+A Controller is a function that handles the incoming request, processes the required logic, and sends a response to the client.
+
+We separate controller logic from routes to keep the code clean and reusable.
+
+Step 1: Create userController.js
+
+export const getUsers = (req, res) => {
+    res.json([
+        { id: 1, name: "Ravi" },
+        { id: 2, name: "Kumar" }
+    ]);
+};
+
+export const createUser = (req, res) => {
+    res.send("User Created Successfully");
+};
+Step 2: Connect Controller with Routes
+
+userRoutes.js
+
+import express from "express";
+
+import {
+    getUsers,
+    createUser
+} from "../controllers/userController.js";
+
+const router = express.Router();
+
+router.get("/", getUsers);
+
+router.post("/", createUser);
+
+export default router;
+Step 3: Mount Routes in server.js
+
+import express from "express";
+import userRoutes from "./routes/userRoutes.js";
+
+const app = express();
+
+app.use(express.json());
+
+app.use("/api/users", userRoutes);
+
+app.listen(5000, () => {
+    console.log("Server running");
+});
+Now the flow is:
+
+Frontend (React)
+
+Sends API request
+
+server.js
+
+Mounts the routes
+
+userRoutes.js
+
+Matches HTTP method and URL
+
+userController.js
+
+Handles request and business logic
+
+Database / Response
+
+Returns JSON response to frontend
+
+7. What is a Separator?
+A separator is a symbol used to separate different parts of a URL, code, or data.
+
+In Node.js and Express, we commonly use these separators:
+
+Symbol
+
+Name
+
+Usage
+
+/
+
+Forward slash
+
+Separates URL paths
+
+.
+
+Dot
+
+File extensions, object properties
+
+,
+
+Comma
+
+Separates values
+
+:
+
+Colon
+
+Defines route parameters
+
+;
+
+Semicolon
+
+Separates JavaScript statements
+
+{ }
+
+Curly braces
+
+Defines code blocks and objects
+
+( )
+
+Parentheses
+
+Functions and parameters
+
+Example:
+
+router.get("/users/:id", getUser);
+Explanation:
+
+/ separates URL paths.
+
+users represents the resource.
+
+: identifies a dynamic route parameter.
+
+id represents the parameter name.
+
+Another example:
+
+import userRoutes from "./routes/userRoutes.js";
+. separates the file name and extension.
+
+/ separates folders.
+
+Important: Separator is not a separate Express routing concept. It simply means a symbol used to separate different parts.
+
+8. What is a Route Parameter?
+Route parameters are dynamic values passed through the URL.
+
+Example:
+
+router.get("/users/:id", (req, res) => {
+    console.log(req.params.id);
+
+    res.send("User Details");
+});
+If the URL is:
+
+http://localhost:5000/api/users/101
+Output:
+
+101
+We access route parameters using:
+
+req.params
+Other important request data:
+
+Property
+
+Purpose
+
+Example
+
+req.params
+
+URL parameters
+
+/users/101
+
+req.query
+
+Query string values
+
+/users?name=Ravi
+
+req.body
+
+Request body data
+
+Registration form data
+
+9. Quick Interview Revision
+Question
+
+Answer
+
+What is Express Route?
+
+Handles HTTP requests using URL paths.
+
+What is API?
+
+Interface for application communication.
+
+What is Endpoint?
+
+Specific HTTP method and URL to access an API operation.
+
+What is Route Mounting?
+
+Connecting external route files using app.use().
+
+What is Controller?
+
+Handles request processing and response logic.
+
+Why use Router?
+
+To organize routes into separate files.
+
+What is express.Router()?
+
+Creates a modular router.
+
+What is req?
+
+Incoming request object.
+
+What is res?
+
+Response object.
+
+What is req.params?
+
+Accesses URL parameters.
+
+What is req.body?
+
+Accesses request body data.
+
+What is app.use()?
+
+Registers middleware or mounts routers.
+
+10. Practical Task – User Management API
+Interview Practice
+
+Create a Node.js Express project using Routes and Controllers.
+
+Requirements:
+
+Create server.js.
+
+Create routes/userRoutes.js.
+
+Create controllers/userController.js.
+
+Mount user routes using app.use().
+
+Create the following endpoints:
+
+Method
+
+Endpoint
+
+Task
+
+GET
+
+/api/users
+
+Get all users
+
+GET
+
+/api/users/:id
+
+Get one user
+
+POST
+
+/api/users
+
+Create user
+
+PUT
+
+/api/users/:id
+
+Update user
+
+DELETE
+
+/api/users/:id
+
+Delete user
+
+Use an array of objects for storing temporary user data. No database required for this task.
+
+Final understanding:
+
+API – Communication between frontend and backend.
+
+Route – Handles a particular request path.
+
+Endpoint – Specific HTTP method + URL.
+
+Route mounting – Connects route files to the main server.
+
+Controller – Contains request-handling logic.
+
+Separator – Symbol that separates different parts of code or URLs.
+
+Fast api na enna rest api na enna
+
+FastAPI vs REST API – Clear Explanation
+First, understand one important point:
+
+FastAPI and REST API are NOT the same thing.
+
+FastAPI is a Python web framework used to build APIs.
+
+REST API is an architectural style used to design APIs.
+
+1. What is FastAPI?
+FastAPI is a modern Python framework used to develop backend applications and APIs.
+
+It helps frontend applications communicate with Python backend applications.
+
+For example:
+
+React frontend
+
+Python FastAPI backend
+
+MongoDB database
+
+Syntax:
+
+from fastapi import FastAPIapp = FastAPI()@app.get("/users")def get_users():    return [        {"id": 1, "name": "Ravi"},        {"id": 2, "name": "Kumar"}    ]
+Explanation:
+
+FastAPI() – Creates the application.
+
+@app.get() – Defines a GET API endpoint.
+
+/users – Endpoint path.
+
+get_users() – Controller-like function that handles the request.
+
+return – Sends the response as JSON.
+
+FastAPI automatically provides API documentation through Swagger UI.
+
+Default documentation URL:
+
+http://127.0.0.1:8000/docs
+👨🏼‍💻FastAPI | Review with a fast simple example | by Nabi Güzel | Huawei Developers | Medium
+
+medium.com
+
+2. What is REST API?
+REST stands for Representational State Transfer.
+
+REST API is an architectural style used to design communication between frontend and backend applications using HTTP.
+
+It follows certain principles:
+
+Client-server architecture.
+
+Stateless communication.
+
+Resource-based URLs.
+
+Uses HTTP methods.
+
+Usually exchanges JSON data.
+
+Example using Node.js and Express:
+
+import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+app.get("/api/users", (req, res) => {
+    res.json([
+        { id: 1, name: "Ravi" },
+        { id: 2, name: "Kumar" }
+    ]);
+});
+
+app.post("/api/users", (req, res) => {
+    res.json({
+        message: "User Created",
+        user: req.body
+    });
+});
+
+app.listen(5000);
+Here, we are designing REST-style API endpoints using Express.js.
+
+3. FastAPI vs REST API
+FastAPI
+
+REST API
+
+Python framework
+
+API architectural style
+
+Used to build APIs
+
+Used to design APIs
+
+Supports REST APIs
+
+Can be implemented using different frameworks
+
+Supports automatic API documentation
+
+Does not automatically provide documentation
+
+Uses Python
+
+Can use any programming language
+
+4. Can we create REST API using FastAPI?
+Yes! Absolutely.
+
+React Frontend
+
+REST API
+
+API design architecture
+
+FastAPI
+
+Python backend framework
+
+Database
+
+MongoDB / PostgreSQL
+
+The same REST API architecture can also be implemented using:
+
+Node.js – Express.js
+
+Python – FastAPI / Django REST Framework
+
+Java – Spring Boot
+
+PHP – Laravel
+========================================================================================================================================
