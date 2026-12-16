@@ -1827,6 +1827,7 @@ Python backend framework
 
 Database
 
+
 MongoDB / PostgreSQL
 
 The same REST API architecture can also be implemented using:
@@ -1839,3 +1840,501 @@ Java – Spring Boot
 
 PHP – Laravel
 ========================================================================================================================================
+Day 5 - Node - Routes and Controllers
+
+Notes
+Fullscreen
+Node.js Express – API, GET, POST, Request (req) & Response (res)
+
+1. What is an API?
+API stands for Application Programming Interface.
+
+An API is a communication bridge between two applications. It allows the frontend and backend to exchange data.
+
+Example:
+
+Imagine a Student Management Application.
+
+React frontend – User enters student details.
+
+Node.js backend – Receives student details.
+
+Database – Stores student details.
+
+Backend API – Sends the result back to React.
+
+Frontend (React)
+
+Sends request
+
+API (Express.js)
+
+Receives and processes request
+
+Backend / Database
+
+Response to Frontend
+
+Returns data or message
+
+Example API endpoint:
+
+http://localhost:5000/api/students
+2. What is Request (req)?
+Request (req) is an object that contains information sent by the client (frontend) to the backend.
+
+For example, when a user submits a registration form, the frontend sends student details to the backend.
+
+Express receives those details through the req object.
+
+Syntax:
+
+app.post("/students", (req, res) => {
+
+    console.log(req.body);
+
+});
+Important req properties
+Property
+
+Purpose
+
+Example
+
+req.body
+
+Get data sent in request body
+
+Student form data
+
+req.params
+
+Get dynamic URL values
+
+/students/10
+
+req.query
+
+Get query string values
+
+/students?name=Ravi
+
+req.method
+
+Get HTTP method
+
+GET / POST
+
+req.url
+
+Get requested URL
+
+/students
+
+Example 1: req.body
+app.use(express.json());
+
+app.post("/students", (req, res) => {
+
+    console.log(req.body);
+
+});
+Frontend sends:
+
+{
+    "name": "Ravi",
+    "age": 22,
+    "course": "MERN"
+}
+Output:
+
+{
+  name: "Ravi",
+  age: 22,
+  course: "MERN"
+}
+Example 2: req.params
+app.get("/students/:id", (req, res) => {
+
+    console.log(req.params.id);
+
+});
+URL:
+
+http://localhost:5000/students/101
+Output:
+
+101
+Example 3: req.query
+app.get("/students", (req, res) => {
+
+    console.log(req.query.name);
+
+});
+URL:
+
+http://localhost:5000/students?name=Ravi
+Output:
+
+Ravi
+3. What is Response (res)?
+Response (res) is an object used by the backend to send data or a message back to the client.
+
+For example, after successfully registering a student, the backend sends a success message to the frontend.
+
+Syntax:
+
+app.get("/students", (req, res) => {
+
+    res.send("Welcome to Student API");
+
+});
+Important res methods
+Method
+
+Purpose
+
+res.send()
+
+Send text or other response data
+
+res.json()
+
+Send JSON response
+
+res.status()
+
+Set HTTP status code
+
+res.sendStatus()
+
+Send status code with its default message
+
+Example 1: res.send()
+app.get("/home", (req, res) => {
+
+    res.send("Welcome to Home Page");
+
+});
+Example 2: res.json()
+app.get("/students", (req, res) => {
+
+    res.json({
+        id: 1,
+        name: "Ravi",
+        course: "MERN"
+    });
+
+});
+Example 3: res.status()
+app.get("/students", (req, res) => {
+
+    res.status(200).json({
+        message: "Students fetched successfully"
+    });
+
+});
+Common HTTP status codes:
+
+Status
+
+Meaning
+
+200
+
+OK – Success
+
+201
+
+Created – New data created
+
+400
+
+Bad Request
+
+401
+
+Unauthorized
+
+404
+
+Not Found
+
+500
+
+Internal Server Error
+
+4. What is GET Method?
+GET is an HTTP method used to retrieve or fetch data from the server.
+
+Example: Display all students in a React application.
+
+Syntax:
+
+app.get("/students", (req, res) => {
+
+    res.json([
+        { id: 1, name: "Ravi" },
+        { id: 2, name: "Kumar" }
+    ]);
+
+});
+Here:
+
+app.get() – Defines GET route.
+
+/students – Endpoint.
+
+req – Receives client request.
+
+res – Sends student data.
+
+Frontend requests data, backend returns the student list.
+
+5. What is POST Method?
+POST is an HTTP method used to send data to the server, commonly to create a new resource.
+
+Example: Register a new student.
+
+Syntax:
+
+app.use(express.json());
+
+app.post("/students", (req, res) => {
+
+    const student = req.body;
+
+    res.status(201).json({
+        message: "Student Created Successfully",
+        data: student
+    });
+
+});
+Frontend sends:
+
+{
+    "name": "Arun",
+    "age": 21,
+    "course": "React"
+}
+Backend receives this data through req.body and sends a response using res.json().
+
+6. Difference Between GET and POST
+GET
+
+POST
+
+Used to fetch data
+
+Used to send/create data
+
+Data is commonly passed through URL
+
+Data is commonly passed through request body
+
+Uses req.params and req.query frequently
+
+Uses req.body frequently
+
+Can be cached
+
+Not cached by default
+
+Should not change server data
+
+Commonly changes server data
+
+7. Complete Basic Code – GET and POST
+server.js
+
+import express from "express";
+
+const app = express();
+
+app.use(express.json());
+
+// GET API
+app.get("/students", (req, res) => {
+
+    res.json({
+        message: "All Students",
+        students: ["Ravi", "Kumar", "Arun"]
+    });
+
+});
+
+// POST API
+app.post("/students", (req, res) => {
+
+    const student = req.body;
+
+    res.status(201).json({
+        message: "Student Added Successfully",
+        data: student
+    });
+
+});
+
+app.listen(5000, () => {
+    console.log("Server Running on Port 5000");
+});
+8. GET vs POST – Practical Flow
+GET – Fetch Students
+
+Frontend
+
+GET /students
+
+Request: Show student list
+
+Backend
+
+res.json(students)
+
+POST – Add Student
+
+Frontend
+
+POST /students
+
+Request: Student registration data
+
+Backend
+
+req.body → Receive data
+
+res.json() → Send response
+======================================================================================================================================
+Day 6 - Route - Controller - Req & Res Object
+
+Node
+Fullscreen
+Students API — படிப்படியான குறிப்புகள்
+
+இந்த project-ல் Express.js பயன்படுத்தி students data-ஐ சேர்க்கவும், பெறவும் ஒரு சிறிய API உருவாக்கப்பட்டுள்ளது. இப்போதைக்கு data ஒரு JavaScript array-ல் மட்டுமே சேமிக்கப்படுகிறது; server restart செய்தால் அந்த data மறைந்துவிடும்.
+
+1. Project-ஐ தொடங்கத் தேவையான packages
+package.json-ல் project, ES Modules முறையில் இயங்கும்படி "type": "module" அமைக்கப்பட்டுள்ளது. பயன்படுத்தப்படும் packages:
+
+express — server மற்றும் API routes உருவாக்க
+
+cors — வேறு origin-லிருந்து வரும் requests-ஐ அனுமதிக்க
+
+dotenv — .env file-லிருந்து config values ஏற்ற
+
+nodemon — development நேரத்தில் மாற்றங்களை கவனித்து server-ஐ மறுதொடக்கம் செய்ய
+
+Development server தொடங்க:
+
+npm run dev
+அல்லது சாதாரணமாக:
+
+npm start
+2. Server அமைப்பு
+server.js-ல்:
+
+Express, dotenv, cors ஆகியவை import செய்யப்படுகின்றன.
+
+dotenv.config() மூலம் .env values ஏற்றப்படுகின்றன.
+
+Express app உருவாக்கப்படுகிறது.
+
+cors() middleware சேர்க்கப்படுகிறது.
+
+express.json() மூலம் JSON request body-ஐ படிக்க வழி செய்யப்படுகிறது.
+
+Students routes, /api/students prefix-ல் இணைக்கப்படுகின்றன.
+
+.env-ல் PORT இருந்தால் அதைப் பயன்படுத்தும்; இல்லையெனில் 3000-ல் server இயங்கும்.
+
+3. Routes அமைப்பு
+routes/studentsRoutes.js-ல் router உருவாக்கி, ஒவ்வொரு URL-ஐயும் அதற்குரிய controller function-க்கு இணைத்துள்ளீர்கள்.
+
+Method
+
+Endpoint
+
+பயன்பாடு
+
+POST
+
+/api/students/add
+
+Student-ஐ சேர்க்க
+
+GET
+
+/api/students/getdata
+
+சேர்க்கப்பட்ட students-ஐப் பெற
+
+GET
+
+/api/students/getbyid/:userid
+
+ID மூலம் student-ஐத் தேட
+
+GET
+
+/api/students/getbyQuery
+
+Query parameters-ஐப் பெற
+
+4. Student-ஐச் சேர்க்கும் flow
+POST /api/students/add request-ல் body-ஆக name, mobile அனுப்ப வேண்டும்.
+
+{
+  "name": "Kavi",
+  "mobile": 9876543210
+}
+Controller-ல்:
+
+req.body-லிருந்து name, mobile பெறப்படுகிறது.
+
+இவற்றில் ஒன்று இல்லையெனில் 404 status-உடன் "Data is Invalid" அனுப்பப்படுகிறது.
+
+Date.now() மூலம் ID உருவாக்கப்படுகிறது.
+
+Student object arr array-ல் சேர்க்கப்படுகிறது.
+
+201 status-உடன் வெற்றிச் செய்தி திருப்பப்படுகிறது.
+
+req.headers.authorization value-ஐ controller log செய்கிறது; response-லுள்ள datas field-லும் திருப்புகிறது. Authorization header அனுப்பப்படாவிட்டால் அந்த value undefined ஆக இருக்கும்.
+
+5. எல்லா students-ஐப் பெறும் flow
+GET /api/students/getdata request:
+
+arr காலியாக இருக்கிறதா என்று controller பார்க்கிறது.
+
+காலியாக இருந்தால் 404 status-உடன் "No Datas Found" அனுப்புகிறது.
+
+Data இருந்தால் 200 status-உடன் { arr } அனுப்புகிறது.
+
+6. ID மூலம் student-ஐத் தேடும் flow
+GET /api/students/getbyid/:userid எடுத்துக்காட்டு:
+
+/api/students/getbyid/1797398723133
+Controller-ல்:
+
+URL parameter-லிருந்து userid பெறப்படுகிறது.
+
+arr-ல் data இருந்தால் அதில் ID தேடப்படுகிறது.
+
+arr காலியாக இருந்தால் falback array-ல் தேடப்படுகிறது.
+
+பொருத்தம் கிடைக்கவில்லை என்றால் 404 status-உடன் "No Datas found" அனுப்புகிறது.
+
+கிடைத்தால் 200 status-உடன் { datasget } அனுப்புகிறது.
+
+userid URL-ல் string ஆக வரும். JavaScript-ன் == ஒப்பீடு தற்போது number ID-யுடனும் பொருத்தம் காண உதவுகிறது.
+
+உதாரணமாக:
+/api/students/getbyQuery?name=Kavi
+
+
+  தற்போதைய கவனிக்க வேண்டியவை
+- Data memory array-ல் இருப்பதால் server restart செய்தால் புதிதாகச் சேர்த்த students நீங்கிவிடுவார்கள்.
+- getByquery இப்போது query-ஐ log செய்கிறது; response அனுப்பவில்லை.
+- உள்ளீடு தவறாக இருந்தால் 404 பயன்படுத்தப்படுகிறது; பொதுவாக invalid input-க்கு 400 பொருத்தமானது.
+- PORT-க்கு fallback 3000, ஆனால் code comments-ல் URL 5000 என்று உள்ளது. இயங்கும் port-ஐ .env அல்லது 3000 அடிப்படையில் சரிபார்க்கவும்.
+===================================================================================================================================
