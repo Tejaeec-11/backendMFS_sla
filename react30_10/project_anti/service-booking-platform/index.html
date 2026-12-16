@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servex — Multi-Vendor Service Booking Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FFFFFF] text-[#171717] antialiased selection:bg-[#171717] selection:text-[#FFFFFF]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+<!-- Your project is a Multi-Vendor Service Booking Platform. Think of it as a website where customers can find local service providers, book their services, and manage bookings.
+1. Technologies used
+Antigravity created the website using these technologies:
+Technology	Purpose
+HTML	Website structure
+CSS	Website styling
+JavaScript	Website functionality
+React JS	Building UI using components
+Vite	React project setup and development server
+Tailwind CSS	Styling using utility classes
+React Router DOM	Moving between pages
+Lucide React	Icons
+LocalStorage	Saving demo data in the browser
+Important: This project currently uses LocalStorage, not a real backend database. It doesn't have Node.js, Express or MongoDB connected.
+//================================================================================
+2. How the website works
+Servex workflow
+Servex Website
+Login / Signup
+Customer
+
+Find and book services
+Provider
+
+Manage services and bookings
+Admin
+
+Manage platform
+Customer
+- View available services.
+- Search and filter services.
+- View provider profiles.
+- Book a service.
+- View booking history.
+- Manage profile.
+Service Provider
+- Create services.
+- Edit services.
+- Delete services.
+- View booking requests.
+- Manage booking status.
+- View dashboard information.
+Admin
+- View platform statistics.
+- Manage customers.
+- Manage providers.
+- Approve providers.
+- Manage bookings.
+- Manage service categories.
+//===========================================================================================
+3. Project folder structure
+Your project is organised into different folders.
+service-booking-platform/
+│
+├── node_modules/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   │   ├── auth/
+│   │   ├── customer/
+│   │   ├── provider/
+│   │   └── admin/
+│   ├── routes/
+│   ├── services/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── index.html
+├── package.json
+└── vite.config.js
+Here's what each folder means.
+Folder	What it does
+components	Reusable UI components
+context	Shares data between components
+data	Demo data
+hooks	Custom React hooks
+pages	Website pages
+routes	Page navigation and route protection
+services	Authentication and data operations
+utils	Helper functions and constants
+assets	Images and logo
+//===========================================================================
+4. Important files and what they do
+These are the files worth understanding first.
+
+main.jsx
+
+Starting point of the React application. It renders the main App component.
+
+App.jsx
+
+Main application component.
+
+AppRoutes.jsx
+
+Defines which page should appear for each URL.
+
+AuthContext.jsx
+
+Stores and shares login information.
+
+PlatformContext.jsx
+
+Shares platform data such as services and bookings.
+
+ProtectedRoute.jsx
+
+Checks whether the user is logged in and has permission to access a page.
+
+authService.js
+
+Handles signup, login and logout operations.
+
+dataService.js
+
+Handles service and booking data operations.
+
+storageService.js
+
+Handles saving and retrieving information from LocalStorage.
+
+seedData.js
+
+Contains initial demo customers, providers, services and bookings.
+
+formatters.js
+
+Contains formatting functions, including Indian currency formatting.
+//==============================================================================================
+5. Authentication and authorization
+Antigravity implemented two important concepts.
+Concept	Meaning
+Authentication	Checks who you are through login
+Authorization	Checks what pages you are allowed to access
+For example:
+- Customer cannot access the Admin dashboard.
+- Provider cannot access the Customer dashboard.
+- Admin can access Admin pages.
+- A user who isn't logged in gets redirected to Login.
+The project uses ProtectedRoute.jsx and role information to implement these checks.
+6. LocalStorage – how data is saved
+LocalStorage is browser storage.
+
+For example, when a customer registers:
+1. User enters their details.
+2. React sends the details to the authentication service.
+3. The service saves the user in LocalStorage.
+4. The user can log in using those details.
+The same browser can retain the demo data after refreshing the page.
+
+However, LocalStorage authentication is only suitable for a learning/demo project. It is not secure production authentication.
+//=========================================================================================
+7. What Antigravity completed
+According to its report:
+Build successful
+- Created 18 pages.
+- Implemented Customer, Provider and Admin roles.
+- Implemented signup and login.
+- Implemented protected routes.
+- Converted currency to INR (₹).
+- Checked the monochrome colour palette.
+- Reported browser testing of booking and admin flows.
+- Production build passed.
+It also encountered Gemini server errors (HTTP 503). Those indicate temporary model-capacity problems. They do not automatically mean your project is broken.
+//========================================================================================
+8. Demo login details
+Role	Email	Password
+Customer	customer@servex.io	password123
+Provider	provider@servex.io	password123
+Admin	admin@servex.io	password123
+These are demo accounts, not real user accounts.
+//======================================================================================
+9. What I recommend learning first
+Since you're learning React and Node.js, don't try to understand all 18 pages at once.
+
+Learn the project in this order:
+1. main.jsx – how React starts.
+2. App.jsx – main component.
+3. AppRoutes.jsx – navigation.
+4. LoginPage.jsx – login form.
+5. AuthContext.jsx – shared authentication state.
+6. ProtectedRoute.jsx – authorization.
+7. authService.js – login and signup logic.
+8. storageService.js – LocalStorage.
+9. ServicesListingPage.jsx – search and filtering.
+10. BookingPage.jsx – booking functionality.
+My suggestion: Start with main.jsx and App.jsx. Once you understand how the website starts, the remaining files will become easier to follow.
+
+One important next improvement: your current Servex is a frontend demo. Later, you can connect your Node.js + Express backend and MongoDB to make it a full-stack application. -->

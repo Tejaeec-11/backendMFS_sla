@@ -1,4 +1,4 @@
-// //task1 create server used express nodemon o/p npm run dev =  http://localhost:5000
+// //class1 create server used express nodemon o/p npm run dev =  http://localhost:5000
 
 import express from 'express'
 import dotenv from 'dotenv'
@@ -13,7 +13,7 @@ import dotenv from 'dotenv'
 // })
 //======================================================================================
 
-//task2 cereate api, end point  o/p /api/users=// http://localhost:5000/api/users
+//class2 cereate api, end point  o/p /api/users=// http://localhost:5000/api/users
 
 import cors from 'cors'
 
