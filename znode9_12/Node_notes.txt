@@ -2338,3 +2338,980 @@ userid URL-ல் string ஆக வரும். JavaScript-ன் == ஒப்�
 - உள்ளீடு தவறாக இருந்தால் 404 பயன்படுத்தப்படுகிறது; பொதுவாக invalid input-க்கு 400 பொருத்தமானது.
 - PORT-க்கு fallback 3000, ஆனால் code comments-ல் URL 5000 என்று உள்ளது. இயங்கும் port-ஐ .env அல்லது 3000 அடிப்படையில் சரிபார்க்கவும்.
 ===================================================================================================================================
+Day 8 - Node - MongoDB Connection - Express
+
+Notes
+Fullscreen
+Mongoose – Schema, Model and Methods
+
+1. What is a Schema?
+A Schema is a blueprint that defines the structure, data types, validation rules, default values and configuration of documents in Mongoose.
+
+MongoDB supports flexible document structures. However, Mongoose allows developers to define how application data should be structured before performing database operations.
+
+A schema does not directly store data in MongoDB. It provides the configuration required to create a model.
+
+Syntax
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema({
+    name: String,
+    age: Number,
+    email: String,
+    isActive: Boolean
+});
+Schema creation process
+2. Schema data types
+Data type
+
+Purpose
+
+Example
+
+String
+
+Text
+
+"Bala"
+
+Number
+
+Numeric value
+
+25
+
+Boolean
+
+True or false
+
+true
+
+Date
+
+Date and time
+
+new Date()
+
+Array
+
+Multiple values
+
+["HTML", "CSS"]
+
+ObjectId
+
+Document identifier or reference
+
+Schema.Types.ObjectId
+
+Mixed
+
+Flexible data type
+
+Schema.Types.Mixed
+
+Buffer
+
+Binary data
+
+File data
+
+Decimal128
+
+High-precision decimal
+
+Financial values
+
+Map
+
+Dynamic key-value pairs
+
+Product attributes
+
+Advanced schema example
+const studentSchema = new mongoose.Schema({
+    name: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    age: {
+        type: Number,
+        min: 18,
+        max: 60
+    },
+
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true
+    },
+
+    course: {
+        type: String,
+        enum: ["MERN", "Java", "Python"]
+    },
+
+    skills: [String],
+
+    isActive: {
+        type: Boolean,
+        default: true
+    }
+}, {
+    timestamps: true
+});
+3. Schema properties and validators
+Property
+
+Technical purpose
+
+type
+
+Defines the expected data type
+
+required
+
+Makes a field mandatory
+
+default
+
+Provides a default value
+
+unique
+
+Declares a unique database index
+
+min
+
+Minimum numeric value
+
+max
+
+Maximum numeric value
+
+minlength
+
+Minimum string length
+
+maxlength
+
+Maximum string length
+
+trim
+
+Removes surrounding whitespace
+
+lowercase
+
+Converts text to lowercase
+
+uppercase
+
+Converts text to uppercase
+
+enum
+
+Restricts allowed values
+
+match
+
+Validates using a regular expression
+
+validate
+
+Defines custom validation
+
+timestamps
+
+Manages createdAt and updatedAt fields
+
+Important interview point: unique is an index configuration, not a Mongoose validator.
+
+4. What is a Model?
+A Model is a constructor compiled from a Mongoose schema. It provides an interface for communicating with a MongoDB collection.
+
+A model contains built-in methods to create, retrieve, update and delete documents. It uses the underlying MongoDB native driver to execute database operations.
+
+A model also allows developers to create individual document instances using the new keyword.
+
+Syntax
+const Student = mongoose.model(
+    "Student",
+    studentSchema
+);
+Parameter
+
+Purpose
+
+"Student"
+
+Model name
+
+studentSchema
+
+Schema configuration
+
+Student
+
+Compiled model
+
+By default, Mongoose normally pluralizes the model name to determine the collection name.
+
+Model
+
+Collection
+
+Student
+
+students
+
+User
+
+users
+
+Product
+
+products
+
+Employee
+
+employees
+
+5. Schema vs Model vs Document vs Collection
+Feature
+
+Schema
+
+Model
+
+Purpose
+
+Defines structure
+
+Performs database operations
+
+Created using
+
+new mongoose.Schema()
+
+mongoose.model()
+
+Contains validation rules
+
+Yes
+
+Uses schema rules
+
+Performs CRUD
+
+No
+
+Yes
+
+Creates document instances
+
+No
+
+Yes
+
+Associated with collection
+
+Through model
+
+Yes
+
+Complete example
+// Schema
+const studentSchema = new mongoose.Schema({
+    name: String,
+    age: Number
+});
+
+// Model
+const Student = mongoose.model(
+    "Student",
+    studentSchema
+);
+
+// Document instance
+const student = new Student({
+    name: "Bala",
+    age: 25
+});
+
+// Store document
+await student.save();
+6. Mongoose CRUD methods
+CRUD stands for:
+
+C
+Create
+
+R
+Read
+
+U
+Update
+
+D
+Delete
+
+7. CREATE methods
+7.1 create()
+Creates and saves one or more documents into MongoDB.
+
+const student = await Student.create({
+    name: "Bala",
+    age: 25
+});
+
+console.log(student);
+Return value: Created Mongoose document, or an array when creating multiple documents.
+
+7.2 save()
+Saves a document instance into the database. It can also persist changes to an existing document.
+
+const student = new Student({
+    name: "Arun",
+    age: 22
+});
+
+await student.save();
+7.3 insertMany()
+Inserts multiple documents in a batch.
+
+await Student.insertMany([
+    { name: "Arun", age: 22 },
+    { name: "Priya", age: 24 },
+    { name: "Kumar", age: 23 }
+]);
+Difference between create, save and insertMany
+Feature
+
+create()
+
+save()
+
+insertMany()
+
+Method type
+
+Model
+
+Document
+
+Model
+
+Single document
+
+Yes
+
+Yes
+
+Yes
+
+Multiple documents
+
+Yes
+
+No
+
+Yes
+
+Schema validation
+
+Yes
+
+Yes
+
+Yes, normally
+
+Save middleware
+
+Yes
+
+Yes
+
+No
+
+Batch insertion
+
+Not optimized like insertMany
+
+No
+
+Yes
+
+Update existing document
+
+No
+
+Yes
+
+No
+
+8. READ methods
+Consider the following collection for the examples.
+
+_id
+
+name
+
+age
+
+course
+
+101
+
+Bala
+
+25
+
+MERN
+
+102
+
+Arun
+
+22
+
+Java
+
+103
+
+Priya
+
+24
+
+MERN
+
+104
+
+Kumar
+
+23
+
+Python
+
+105
+
+Divya
+
+21
+
+MERN
+
+For simplicity, these examples use numeric IDs instead of the default ObjectId.
+
+8.1 find()
+Retrieves all documents matching a condition.
+
+const students = await Student.find({
+    course: "MERN"
+});
+Output:
+
+[
+    { name: "Bala", course: "MERN" },
+    { name: "Priya", course: "MERN" },
+    { name: "Divya", course: "MERN" }
+]
+Return type: Array.
+
+If no document matches, it returns an empty array [].
+
+8.2 findOne()
+Retrieves one document matching the condition.
+
+const student = await Student.findOne({
+    course: "MERN"
+});
+Return type: Document or null.
+
+Without an explicit sort, the particular matching document returned should not be assumed.
+
+8.3 findById()
+Retrieves a document using its _id field.
+
+const student = await Student.findById(id);
+Internally, it is equivalent to a query such as:
+
+Student.findOne({ _id: id });
+8.4 countDocuments()
+Counts documents matching a condition.
+
+const total = await Student.countDocuments({
+    course: "MERN"
+});
+
+console.log(total); // 3
+8.5 exists()
+Checks whether a matching document exists.
+
+const result = await Student.exists({
+    name: "Bala"
+});
+Returns a document containing _id or null, rather than a direct Boolean.
+
+const isAvailable = Boolean(result);
+Interactive READ method example
+Mongoose query playground
+Change the method and condition to understand the return value.Method
+
+find()
+
+findOne()
+
+countDocuments()
+
+exists()
+
+Course conditionMERN
+
+await Student.find({
+course: "MERN"
+});
+
+Simulated output
+
+[
+{
+"id": 101,
+"name": "Bala",
+"age": 25,
+"course": "MERN"
+},
+{
+"id": 103,
+"name": "Priya",
+"age": 24,
+"course": "MERN"
+},
+{
+"id": 105,
+"name": "Divya",
+"age": 21,
+"course": "MERN"
+}
+]
+
+Return type: Array
+
+9. UPDATE methods
+9.1 updateOne()
+Updates one matching document.
+
+const result = await Student.updateOne(
+    { name: "Bala" },
+    { $set: { age: 26 } }
+);
+Return value
+{
+    acknowledged: true,
+    matchedCount: 1,
+    modifiedCount: 1
+}
+It returns operation information, not the updated document.
+
+9.2 updateMany()
+Updates all matching documents.
+
+await Student.updateMany(
+    { course: "MERN" },
+    { $set: { isActive: true } }
+);
+9.3 findOneAndUpdate()
+Finds and updates one matching document.
+
+const student = await Student.findOneAndUpdate(
+    { name: "Bala" },
+    { $set: { age: 26 } },
+    {
+        new: true,
+        runValidators: true
+    }
+);
+9.4 findByIdAndUpdate()
+Finds and updates a document using its _id.
+
+const student = await Student.findByIdAndUpdate(
+    id,
+    { $set: { age: 26 } },
+    {
+        new: true,
+        runValidators: true
+    }
+);
+Update options
+Option
+
+Purpose
+
+new: true
+
+Returns the updated document
+
+new: false
+
+Returns the original document
+
+returnDocument: "after"
+
+Returns the updated document
+
+runValidators: true
+
+Enables update validation
+
+upsert: true
+
+Inserts a document if no match exists
+
+Update validators are not enabled by default and have some limitations compared with document validation.
+
+Update methods comparison
+Method
+
+Documents affected
+
+Return value
+
+updateOne
+
+One
+
+Operation result
+
+updateMany
+
+Multiple
+
+Operation result
+
+findOneAndUpdate
+
+One
+
+Document or null
+
+findByIdAndUpdate
+
+One by ID
+
+Document or null
+
+save
+
+One document instance
+
+Saved document
+
+10. DELETE methods
+10.1 deleteOne()
+Deletes one matching document.
+
+await Student.deleteOne({
+    name: "Bala"
+});
+10.2 deleteMany()
+Deletes all matching documents.
+
+await Student.deleteMany({
+    course: "MERN"
+});
+10.3 findOneAndDelete()
+Finds, deletes and returns one matching document.
+
+const student = await Student.findOneAndDelete({
+    name: "Bala"
+});
+10.4 findByIdAndDelete()
+Deletes a document using its _id and returns the deleted document.
+
+const student = await Student.findByIdAndDelete(id);
+Method
+
+Return value
+
+deleteOne()
+
+Deletion result
+
+deleteMany()
+
+Deletion result
+
+findOneAndDelete()
+
+Deleted document or null
+
+findByIdAndDelete()
+
+Deleted document or null
+
+Warning: deleteMany({}) deletes all documents in the collection.
+
+11. MongoDB operators used with Mongoose
+These are MongoDB query and update operators, not separate Mongoose methods.
+
+Comparison operators
+Operator
+
+Meaning
+
+Example
+
+$eq
+
+Equal
+
+{ age: { $eq: 25 } }
+
+$ne
+
+Not equal
+
+{ age: { $ne: 25 } }
+
+$gt
+
+Greater than
+
+{ age: { $gt: 25 } }
+
+$gte
+
+Greater than or equal
+
+{ age: { $gte: 25 } }
+
+$lt
+
+Less than
+
+{ age: { $lt: 25 } }
+
+$lte
+
+Less than or equal
+
+{ age: { $lte: 25 } }
+
+$in
+
+Matches any listed value
+
+{ age: { $in: [21,25] } }
+
+$nin
+
+Not in listed values
+
+{ age: { $nin: [21,25] } }
+
+Logical operators
+await Student.find({
+    $and: [
+        { age: { $gte: 18 } },
+        { course: "MERN" }
+    ]
+});
+await Student.find({
+    $or: [
+        { course: "MERN" },
+        { course: "Java" }
+    ]
+});
+Update operators
+Operator
+
+Purpose
+
+$set
+
+Sets or replaces a field value
+
+$unset
+
+Removes a field
+
+$inc
+
+Increases or decreases a number
+
+$mul
+
+Multiplies a number
+
+$push
+
+Adds an array element
+
+$pull
+
+Removes matching array elements
+
+$pop
+
+Removes first or last array element
+
+$addToSet
+
+Adds an element if not already present
+
+$rename
+
+Renames a field
+
+Example
+await Student.updateOne(
+    { name: "Bala" },
+    {
+        $inc: { age: 1 },
+        $push: { skills: "React" }
+    }
+);
+12. Mongoose query methods
+These methods modify how a query retrieves data.
+
+Method
+
+Purpose
+
+sort()
+
+Sorts documents
+
+limit()
+
+Restricts result count
+
+skip()
+
+Skips documents
+
+select()
+
+Selects specific fields
+
+lean()
+
+Returns plain JavaScript objects
+
+populate()
+
+Retrieves referenced documents
+
+exec()
+
+Executes a query and returns a Promise
+
+where()
+
+Builds query conditions
+
+distinct()
+
+Retrieves distinct field values
+
+Method chaining
+const students = await Student
+    .find({ course: "MERN" })
+    .select("name age -_id")
+    .sort({ age: -1 })
+    .skip(0)
+    .limit(2)
+    .lean()
+    .exec();
+Query processing example
+Conceptual result transformation
+
+find()
+
+Filter MERN students
+
+3 documents
+
+select()
+
+Select name and age
+
+2 fields
+
+sort()
+
+Arrange age in descending order
+
+25, 24, 21
+
+skip()
+
+Skip zero documents
+
+3 documents
+
+limit()
+
+Return only two documents
+
+2 documents
+
+lean()
+
+Skip Mongoose document hydration
+
+Plain JS objects
+
+exec()
+
+Execute query
+
+Promise result
+
+Output:
+
+[
+    { name: "Bala", age: 25 },
+    { name: "Priya", age: 24 }
+]
+13. How Mongoose methods work internally
+Consider:
+
+await Student.create({
+    name: "Bala",
+    age: "25"
+});
+14. Model methods vs Document methods
+Model methods
+
+Document methods
+
+Student.create()
+
+student.save()
+
+Student.find()
+
+student.validate()
+
+Student.findOne()
+
+student.toObject()
+
+Student.updateOne()
+
+student.toJSON()
+
+Student.deleteOne()
+
+student.deleteOne()
+
+Student.aggregate()
+
+student.isModified()
+
+The main difference is that model methods operate through the model's collection interface, whereas document methods operate on an individual document instance.
+======================================================================================================================================
