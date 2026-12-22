@@ -1,2 +1,14 @@
 .env
 node_modules
+
+# 11. Important concepts for your practice
+# Concept	Meaning
+# Schema	Defines document structure.
+# Model	Connects schema with MongoDB collection.
+# Controller	Handles request and database operations.
+# Router	Defines API endpoints.
+# req.body	Gets data sent by frontend/Postman.
+# .create()	Inserts data into MongoDB.
+# async/await	Handles asynchronous operations.
+# try/catch	Handles errors.
+# timestamps	Automatically creates date fields.

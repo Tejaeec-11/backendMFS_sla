@@ -22,3 +22,12 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server created http://localhost:${PORT}`);
 });
+// Explanation
+// Code	Purpose
+// dotenv.config()	Loads .env values.
+// express()	Creates Express application.
+// connectdb()	Connects MongoDB.
+// cors()	Enables cross-origin requests.
+// express.json()	Reads JSON request body.
+// "app.use(""/api"", dataRoutes)"	Connects all three routes.
+// app.listen()	Starts the server.

@@ -1,4 +1,4 @@
-
+//Use your existing database connection code.
 import mongoose from "mongoose";
 
 const connectdb = async () => {

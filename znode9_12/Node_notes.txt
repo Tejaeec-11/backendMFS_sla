@@ -3315,3 +3315,1495 @@ student.isModified()
 
 The main difference is that model methods operate through the model's collection interface, whereas document methods operate on an individual document instance.
 ======================================================================================================================================
+Day 9 - CRUD - Process
+
+Notes
+Fullscreen
+MERN Stack – Complete CRUD Operations Using Postman
+
+In this practical session, we will create a User Management API using Node.js, Express.js, MongoDB and Mongoose with MVC architecture.
+
+We will test every API using Postman without using React.
+
+1. What is CRUD?
+CRUD represents the four fundamental operations performed on a database.
+
+CRUD
+
+HTTP Method
+
+Mongoose Method
+
+Purpose
+
+Create
+
+POST
+
+create()
+
+Create a new user
+
+Read
+
+GET
+
+find()
+
+Retrieve all users
+
+Read by ID
+
+GET
+
+findById()
+
+Retrieve a specific user
+
+Update
+
+PUT
+
+findOneAndReplace()
+
+Replace an existing user
+
+Partial update
+
+PATCH
+
+findByIdAndUpdate()
+
+Update selected fields
+
+Delete
+
+DELETE
+
+findByIdAndDelete()
+
+Delete a specific user
+
+2. What is MVC architecture?
+MVC – Model View Controller
+
+MVC is a software architectural pattern that separates application responsibilities into different components to improve code organization, maintainability and reusability.
+
+Layer
+
+Responsibility
+
+Model
+
+Defines data structure, validation and database operations
+
+View
+
+Displays information to the user, such as a React interface
+
+Controller
+
+Processes requests, performs logic and returns responses
+
+Router
+
+Matches HTTP methods and URL paths to controllers
+
+Config
+
+Manages database connections and configuration
+
+Middleware
+
+Processes requests before or after route handlers
+
+In this exercise, we are building an MVC-style REST API. React would provide the presentation layer later. Postman acts as an API testing client, not as the MVC View itself.
+
+3. API endpoints
+Method
+
+Endpoint
+
+Operation
+
+
+
+POST
+
+
+
+/api/users/register
+
+Create user
+
+
+
+GET
+
+
+
+/api/users
+
+Get all users
+
+
+
+GET
+
+
+
+/api/users/:id
+
+Get user by ID
+
+
+
+PUT
+
+
+
+/api/users/:id
+
+Full replacement
+
+
+
+PATCH
+
+
+
+/api/users/:id
+
+Partial update
+
+
+
+DELETE
+
+
+
+/api/users/:id
+
+Delete user
+
+PART 1 – Backend project setup
+4. Install packages
+mkdir backend
+cd backend
+
+npm init -y
+
+npm install express mongoose dotenv cors
+
+npm install --save-dev nodemon
+Add the following configuration to your existing package.json file.
+
+"type": "module",
+"scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+}
+5. MVC folder structure
+backend/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   └── userModel.js
+│
+├── controllers/
+│   └── userController.js
+│
+├── routes/
+│   └── userRoutes.js
+│
+├── .env
+├── .gitignore
+├── index.js
+└── package.json
+6. Environment configuration
+.env
+PORT=3000
+MONGO_URI=mongodb://127.0.0.1:27017/userDB
+.gitignore
+node_modules/
+.env
+7. Database connection
+config/db.js
+import mongoose from "mongoose";
+
+const connectDB = async () => {
+    try {
+
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB Connected");
+
+    } catch (error) {
+
+        console.log(error.message);
+        process.exit(1);
+
+    }
+};
+
+export default connectDB;
+PART 2 – Model
+8. Create Schema and Model
+models/userModel.js
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema({
+
+    name: {
+        type: String,
+        required: true,
+        trim: true
+    },
+
+    mobile: {
+        type: String,
+        required: true,
+        match: /^[0-9]{10}$/
+    },
+
+    age: {
+        type: Number,
+        required: true,
+        min: 1,
+        max: 120,
+        validate: Number.isInteger
+    }
+
+});
+
+const User = mongoose.model("User", userSchema);
+
+export default User;
+The Schema defines the structure and validation rules. The Model provides methods to perform database operations.
+
+Schema → Model → Collection → Documents
+PART 3 – Controller and CRUD operations
+9. POST – Create a user
+POST is an HTTP method used to submit data to a server. In this API, it creates a new user document in MongoDB.
+
+controllers/userController.js
+First, import the model.
+
+import User from "../models/userModel.js";
+Controller function
+export const registerUser = async (req, res) => {
+
+    try {
+
+        const { name, mobile, age } = req.body ?? {};
+
+        if (
+            !name ||
+            !mobile ||
+            age === undefined ||
+            age === null ||
+            age === ""
+        ) {
+
+            return res.status(400).json({
+                message: "Please fill all the fields"
+            });
+
+        }
+
+        const user = await User.create({
+            name,
+            mobile,
+            age
+        });
+
+        return res.status(201).json({
+            message: "User created successfully",
+            data: user
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.create(data);
+Internal process
+Postman sends a POST request with JSON data.
+
+express.json() converts JSON into a JavaScript object.
+
+Router executes registerUser().
+
+Controller extracts data from req.body.
+
+User.create() performs casting and schema validation.
+
+MongoDB inserts a new document.
+
+Controller returns a 201 Created response.
+
+Postman testing – POST
+Create User
+POST
+
+http://localhost:3000/api/users/register
+
+Body
+
+raw · JSON
+
+{
+"name": "Arun",
+"mobile": "9876543210",
+"age": 22
+}
+
+Copy request body
+
+Expected response
+
+201 Created
+
+{
+"message": "User created successfully",
+"data": {
+"_id": "507f1f77bcf86cd799439011",
+"name": "Arun",
+"mobile": "9876543210",
+"age": 22,
+"__v": 0
+}
+}
+
+MongoDB automatically generates an _id for the newly created document. Copy the actual ID from your Postman response for subsequent operations.
+
+10. GET – Retrieve all users
+GET is an HTTP method used to retrieve information from a server. It should not modify database data.
+
+Controller function
+Add the following function to userController.js.
+
+export const getAllUsers = async (req, res) => {
+
+    try {
+
+        const users = await User.find();
+
+        return res.status(200).json({
+            message: "Users retrieved successfully",
+            total: users.length,
+            data: users
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.find(filter);
+Examples
+// Get all users
+await User.find();
+
+// Get users with a particular age
+await User.find({ age: 22 });
+
+// Get users whose age is 18 or above
+await User.find({ age: { $gte: 18 } });
+Return value
+find() always returns an array.
+
+If no documents are available, it returns an empty array.
+
+[]
+Postman testing – GET all
+Get All Users
+GET
+
+http://localhost:3000/api/users
+
+Body: none
+
+Expected response
+
+200 OK
+
+{
+"message": "Users retrieved successfully",
+"total": 2,
+"data": [
+{
+"_id": "507f1f77bcf86cd799439011",
+"name": "Arun",
+"mobile": "9876543210",
+"age": 22
+},
+{
+"_id": "507f1f77bcf86cd799439012",
+"name": "Priya",
+"mobile": "9876543211",
+"age": 24
+}
+]
+}
+
+11. GET BY ID – Retrieve a specific user
+When we need only one specific document using its unique ID, we can use the findById() method.
+
+Controller function
+export const getUserById = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+
+        const user = await User.findById(id);
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found"
+            });
+
+        }
+
+        return res.status(200).json({
+            message: "User retrieved successfully",
+            data: user
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.findById(id);
+Internally, it is equivalent to a query such as:
+
+Model.findOne({ _id: id });
+What is req.params?
+req.params is an Express request property that contains named parameters extracted from the URL path.
+
+router.get("/:id", getUserById);
+API URL
+
+http://localhost:3000/api/users/
+
+507f1f77bcf86cd799439011
+
+req.params = {
+id: "507f1f77bcf86cd799439011"
+}
+
+User.findById(req.params.id)
+
+Postman testing – GET by ID
+Get a Specific User
+GET
+
+http://localhost:3000/api/users/507f1f77bcf86cd799439011
+
+Body: none. Replace the example ID with your actual MongoDB ID.
+
+Expected response
+
+200 OK
+
+{
+"message": "User retrieved successfully",
+"data": {
+"_id": "507f1f77bcf86cd799439011",
+"name": "Arun",
+"mobile": "9876543210",
+"age": 22,
+"__v": 0
+}
+}
+
+Difference between GET methods
+Method
+
+Purpose
+
+Return value
+
+find()
+
+Retrieve matching documents
+
+Array
+
+findOne()
+
+Retrieve one matching document
+
+Object or null
+
+findById()
+
+Retrieve one document using _id
+
+Object or null
+
+12. PUT – Complete replacement
+PUT is an HTTP method generally used to replace the complete representation of an existing resource at a specific URL.
+
+In our application, the user must provide all three fields: name, mobile and age.
+
+Controller function
+export const replaceUser = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+
+        const { name, mobile, age } = req.body ?? {};
+
+        if (
+            !name ||
+            !mobile ||
+            age === undefined ||
+            age === null ||
+            age === ""
+        ) {
+
+            return res.status(400).json({
+                message: "All fields are required for PUT"
+            });
+
+        }
+
+        const user = await User.findOneAndReplace(
+
+            { _id: id },
+
+            {
+                name,
+                mobile,
+                age
+            },
+
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+
+        );
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found"
+            });
+
+        }
+
+        return res.status(200).json({
+            message: "User replaced successfully",
+            data: user
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.findOneAndReplace(
+    filter,
+    replacement,
+    options
+);
+Postman testing – PUT
+Replace User
+PUT
+
+http://localhost:3000/api/users/507f1f77bcf86cd799439011
+
+Body → raw → JSON
+
+{
+"name": "Arun Kumar",
+"mobile": "9123456780",
+"age": 25
+}
+
+Copy request body
+
+Before PUT
+
+Name
+
+Arun
+
+Mobile
+
+9876543210
+
+Age
+
+22
+
+After PUT
+
+Name
+
+Arun Kumar
+
+Mobile
+
+9123456780
+
+Age
+
+25
+
+200 OK
+
+The existing _id remains unchanged.
+
+Important: findOneAndReplace() replaces the document's non-ID fields. It is different from a normal field update.
+
+13. PATCH – Partial update
+PATCH is an HTTP method used to apply partial modifications to an existing resource.
+
+For example, if we want to change only the age, we do not need to send the name and mobile number again.
+
+Controller function
+export const updateUser = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+
+        const body = req.body ?? {};
+
+        const allowedFields = [
+            "name",
+            "mobile",
+            "age"
+        ];
+
+        const updates = {};
+
+        allowedFields.forEach((field) => {
+
+            if (Object.hasOwn(body, field)) {
+
+                updates[field] = body[field];
+
+            }
+
+        });
+
+        if (Object.keys(updates).length === 0) {
+
+            return res.status(400).json({
+                message: "Provide at least one valid field"
+            });
+
+        }
+
+        const user = await User.findByIdAndUpdate(
+
+            id,
+
+            { $set: updates },
+
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+
+        );
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found"
+            });
+
+        }
+
+        return res.status(200).json({
+            message: "User updated successfully",
+            data: user
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.findByIdAndUpdate(
+    id,
+    { $set: updatedData },
+    options
+);
+Important options
+Option
+
+Purpose
+
+$set
+
+Updates selected fields without replacing the entire document
+
+runValidators: true
+
+Performs applicable schema update validation
+
+returnDocument: "after"
+
+Returns the updated document
+
+returnDocument: "before"
+
+Returns the previous document
+
+new: true
+
+Another Mongoose option for returning the updated document
+
+Postman testing – PATCH
+Update Age Only
+PATCH
+
+http://localhost:3000/api/users/507f1f77bcf86cd799439011
+
+Body → raw → JSON
+
+{
+"age": 26
+}
+
+Copy request body
+
+Field
+
+Before
+
+After
+
+Name
+
+Arun Kumar
+
+Arun Kumar
+
+Mobile
+
+9123456780
+
+9123456780
+
+Age
+
+25
+
+26
+
+200 OK
+
+Only the age changes. All other fields remain unchanged.
+
+14. PUT vs PATCH – Technical differences
+Feature
+
+PUT
+
+PATCH
+
+Full name
+
+HTTP PUT method
+
+HTTP PATCH method
+
+Purpose
+
+Replace resource representation
+
+Partially modify a resource
+
+Request body
+
+Complete representation
+
+Required changes only
+
+Missing fields
+
+May be removed or reset according to API design
+
+Normally remain unchanged
+
+Idempotent
+
+Yes, by HTTP semantics
+
+Depends on implementation
+
+Mongoose method in this example
+
+findOneAndReplace()
+
+findByIdAndUpdate()
+
+Common use case
+
+Replace entire user profile
+
+Update age or mobile only
+
+What is idempotency?
+An operation is idempotent when repeating the same request has the same intended effect on the resource as executing it once.
+
+For example:
+
+{ $set: { age: 25 } }
+Repeating this update always sets age to 25.
+
+However:
+
+{ $inc: { age: 1 } }
+Repeating this operation increases the age every time. It is not idempotent.
+
+Interactive PUT vs PATCH example
+Update operation simulator
+Experiment with complete and partial updates without connecting to MongoDB.
+
+PUT – ReplacePATCH – Update
+
+Current database document
+
+{
+"name": "Arun",
+"mobile": "9876543210",
+"age": 22
+}
+
+Age
+
+Request body
+
+{
+"age": 25
+}
+
+Send PATCH RequestReset example
+
+Interview point: PUT and PATCH are HTTP methods. Mongoose methods are database operation methods. Express does not automatically enforce complete or partial update behaviour; the developer implements it in the controller.
+
+15. DELETE – Delete a user
+DELETE is an HTTP method used to remove a resource.
+
+Controller function
+export const deleteUser = async (req, res) => {
+
+    try {
+
+        const { id } = req.params;
+
+        const user = await User.findByIdAndDelete(id);
+
+        if (!user) {
+
+            return res.status(404).json({
+                message: "User not found"
+            });
+
+        }
+
+        return res.status(200).json({
+            message: "User deleted successfully",
+            data: user
+        });
+
+    } catch (error) {
+
+        return handleError(error, res);
+
+    }
+};
+Syntax
+Model.findByIdAndDelete(id);
+Other deletion methods
+// Delete one matching document
+await User.deleteOne({ name: "Arun" });
+
+// Delete all matching documents
+await User.deleteMany({ age: 22 });
+
+// Find, delete and return a document
+await User.findOneAndDelete({ name: "Arun" });
+Postman testing – DELETE
+Delete User
+DELETE
+
+http://localhost:3000/api/users/507f1f77bcf86cd799439011
+
+Body: none
+
+Expected response
+
+200 OK
+
+{
+"message": "User deleted successfully",
+"data": {
+"_id": "507f1f77bcf86cd799439011",
+"name": "Arun Kumar",
+"mobile": "9123456780",
+"age": 26
+}
+}
+
+After deleting the user, send another GET by ID request. You should receive:
+
+{
+    "message": "User not found"
+}
+HTTP status: 404 Not Found
+
+DELETE is idempotent in terms of its intended effect. Repeating the request does not restore the deleted resource, even though the response status may change.
+
+16. Common controller error handling
+Add this function to the same controllers/userController.js file. All six controller functions use it.
+
+function handleError(error, res) {
+
+    if (
+        error.name === "ValidationError" ||
+        error.name === "CastError"
+    ) {
+
+        return res.status(400).json({
+            message: error.message
+        });
+
+    }
+
+    console.error(error);
+
+    return res.status(500).json({
+        message: "Internal server error"
+    });
+
+}
+This handles schema validation errors, invalid ObjectId values and unexpected database errors.
+
+PART 4 – Router
+17. Complete user routes
+routes/userRoutes.js
+import express from "express";
+
+import {
+    registerUser,
+    getAllUsers,
+    getUserById,
+    replaceUser,
+    updateUser,
+    deleteUser
+} from "../controllers/userController.js";
+
+const router = express.Router();
+
+// CREATE
+router.post("/register", registerUser);
+
+// READ ALL
+router.get("/", getAllUsers);
+
+// READ BY ID
+router.get("/:id", getUserById);
+
+// COMPLETE REPLACEMENT
+router.put("/:id", replaceUser);
+
+// PARTIAL UPDATE
+router.patch("/:id", updateUser);
+
+// DELETE
+router.delete("/:id", deleteUser);
+
+export default router;
+Router process
+POST
+
+/register
+
+registerUser()
+
+GET
+
+/
+
+getAllUsers()
+
+GET
+
+/:id
+
+getUserById()
+
+PUT
+
+/:id
+
+replaceUser()
+
+PATCH
+
+/:id
+
+updateUser()
+
+DELETE
+
+/:id
+
+deleteUser()
+
+The same URL path can have multiple HTTP methods. Express identifies the correct controller based on both the request method and the path.
+
+PART 5 – Main server
+18. Complete Express server
+index.js
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+
+import connectDB from "./config/db.js";
+import userRoutes from "./routes/userRoutes.js";
+
+dotenv.config();
+
+const app = express();
+
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// User Routes
+app.use("/api/users", userRoutes);
+
+// Test Route
+app.get("/", (req, res) => {
+
+    res.send("Server is running");
+
+});
+
+// Start Server
+const startServer = async () => {
+
+    await connectDB();
+
+    app.listen(PORT, () => {
+
+        console.log(
+            `Server running on port ${PORT}`
+        );
+
+    });
+
+};
+
+startServer();
+Start the backend:
+
+npm run dev
+Expected output:
+
+MongoDB Connected
+Server running on port 3000
+
+PART 6 – Express request and response properties
+19. req.body vs req.params vs req.query
+These are three different ways to receive information from an HTTP request.
+
+Property
+
+Source
+
+Common usage
+
+req.body
+
+Request body
+
+Create and update data
+
+req.params
+
+Named URL path parameter
+
+Retrieve a specific ID
+
+req.query
+
+URL query string
+
+Search, filter and pagination
+
+req.body
+POST /api/users/register
+{
+    "name": "Arun",
+    "mobile": "9876543210",
+    "age": 22
+}
+const { name, mobile, age } = req.body;
+req.params
+GET /api/users/507f1f77bcf86cd799439011
+router.get("/:id", getUserById);
+
+const { id } = req.params;
+req.query
+GET /api/users?age=22&name=Arun
+const { age, name } = req.query;
+
+console.log(age);  // "22"
+console.log(name); // "Arun"
+The current getAllUsers() controller does not implement query filtering. To support filtering, we can modify it like this:
+
+export const getAllUsers = async (req, res) => {
+
+    try {
+
+        const { age, name } = req.query;
+
+        const filter = {};
+
+        if (typeof age === "string") {
+
+            filter.age = Number(age);
+
+        }
+
+        if (typeof name === "string") {
+
+            filter.name = name;
+
+        }
+
+        const users = await User.find(filter);
+
+        res.status(200).json({
+            total: users.length,
+            data: users
+        });
+
+    } catch (error) {
+
+        handleError(error, res);
+
+    }
+};
+Replace the earlier getAllUsers() function if you want this filtering functionality.
+
+PART 7 – Complete CRUD simulation
+Use this interactive example to understand how each HTTP method changes the database.
+
+CRUD API Practice Lab
+Simulated Postman and MongoDB environmentHTTP MethodGET
+
+GET
+
+http://localhost:3000/api/users
+
+Request body not required.Send Request
+
+MongoDB – users collection
+
+2 documents
+
+ID suffix
+
+Name
+
+Mobile
+
+Age
+
+439011
+
+Arun
+
+9876543210
+
+22
+
+439012
+
+Priya
+
+9876543211
+
+24
+
+Reset Database
+
+PART 8 – HTTP status codes
+20. Important status codes
+Status code
+
+Name
+
+Usage
+
+
+
+200
+
+
+
+OK
+
+Read, update or delete successful
+
+
+
+201
+
+
+
+Created
+
+New resource created
+
+
+
+204
+
+
+
+No Content
+
+Success without response body
+
+
+
+400
+
+
+
+Bad Request
+
+Invalid input or ID
+
+
+
+401
+
+
+
+Unauthorized
+
+Authentication required
+
+
+
+403
+
+
+
+Forbidden
+
+Insufficient permission
+
+
+
+404
+
+
+
+Not Found
+
+Resource unavailable
+
+
+
+409
+
+
+
+Conflict
+
+Resource or data conflict
+
+
+
+500
+
+
+
+Internal Server Error
+
+Unexpected server failure
+
+PART 9 – Complete internal MVC request lifecycle
+PART 10 – Postman practical homework
+Students should complete the following operations sequentially using the same backend project.
+
+CRUD practical checklist
+0/10 completed
+
+Create three users using POST.
+
+Retrieve all three users using GET.
+
+Copy one MongoDB ObjectId and retrieve that user using GET by ID.
+
+Replace the user's complete details using PUT.
+
+Update only the user's age using PATCH.
+
+Update only the mobile number using PATCH.
+
+Send PUT with a missing required field and verify the 400 response.
+
+Send GET with a valid but nonexistent ID and verify the 404 response.
+
+Delete one user using DELETE.
+
+Retrieve all remaining users and verify them in MongoDB Compass.
+
+Final interview revision
+Concept
+
+Technical answer
+
+POST
+
+Submits data to create a resource in this API
+
+GET
+
+Retrieves a resource without modifying it
+
+GET by ID
+
+Retrieves a specific resource using its unique identifier
+
+PUT
+
+Replaces the resource representation
+
+PATCH
+
+Applies partial modifications to a resource
+
+DELETE
+
+Removes a resource
+
+Model
+
+Database operation interface
+
+Controller
+
+Request handling and business logic
+
+Router
+
+HTTP method and path mapping
+
+Middleware
+
+Request-response lifecycle processing
+
+REST
+
+Representational State Transfer
+
+MVC
+
+Model View Controller
+
+Implementation notes: This example uses ES Modules, local MongoDB, Express on port 3000 and the same three user fields from your registration exercise. I have omitted timestamps to keep complete document replacement with PUT easy to understand. CORS is unrestricted for local classroom practice; production applications should restrict origins and implement authentication, authorization and stronger request validation.
+
+The interactive labs are simulations. The backend code has not been executed against a live MongoDB server here.
+======================================================================================================================================
+Day 10 - Bcrypt - Register - Login
+
+Task
+Fullscreen
+## Password Hashing with bcrypt
+
+### Why Passwords Must Be Hashed
+
+Passwords are highly sensitive personal information. They must never be stored in a database in plain text. Even a company CEO should not be able to view a user's password. If a database is compromised, hashed passwords protect users from having their actual passwords exposed.
+
+### What bcrypt Does
+
+`bcrypt` is a library used to hash passwords. It takes the original password and converts it into a combination of random numbers and text — a hash. This hash is what gets stored in the database instead of the original password.
+
+### Two Key Parameters: Salt and Salt Rounds
+
+`bcrypt` provides two important mechanisms:
+
+1. **Salt** — A random string that is appended to the password before hashing. This ensures that even two users with the same password produce different hashes.
+
+2. **Salt Rounds** — The number of times the hashing process is repeated. This is a ratio that controls the trade-off between security and speed.
+
+### Choosing Salt Rounds
+
+| Rounds | Behavior |
+
+|--------|----------|
+
+| 8–12 | The hashing process repeats 8 to 12 times. This produces a sufficiently protected hash at a reasonable speed. This is the **recommended range**. |
+
+| 12–16+ | The process repeats many more times. The resulting string becomes larger and takes significantly more time to compute. |
+
+| 16–20 | The user would have to wait after clicking login until the hash completes. This is impractical. |
+
+**Guideline:** Use rounds between **8 and 12** for a balance of security and performance. Going beyond 12 causes noticeable delays during login.
+
+### Libraries Covered So Far in the Course
+
+As of this point, the following libraries have been introduced:
+
+1. Express
+
+2. Nodemon
+
+3. CORS
+
+4. dotenv (`.env`)
+
+5. Mongoose
+
+6. bcrypt
+
+### Setting Up the Project
+
+To begin using `bcrypt`, initialize the project and install it:
+
+```shell
+
+npm init
+
+npm install bcrypt
+
+```
+
+This creates the `package.json` and adds `bcrypt` as a dependency, making it available for import in the server code.
+=========================================================================================================================================
