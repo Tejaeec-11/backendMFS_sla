@@ -1,0 +1,28 @@
+TASK
+
+TASKDAY=10
+
+Task 1: Initialize a Project and Install bcrypt
+
+1. Commands:
+npm init
+npm install bcrypt
+
+Check:
+A package.json file is created in the project folder, and bcrypt is listed as a dependency.
+
+
+Task 5: Set Up a Project and Justify Your bcrypt Configuration
+
+1. Commands:
+npm init
+npm install bcrypt
+
+2. Salt rounds and justification:
+I would choose 10 salt rounds. Higher rounds make brute-force guessing much slower and harder, while lower rounds keep registration and login fast for users; 10 rounds balances strong security with acceptable server response time.
+
+3. Why passwords must be hashed before storage:
+Passwords must be hashed before storage so that if a database is compromised, attackers cannot immediately read users' real passwords or reuse them on other accounts. Salted hashing also stops attackers from using precomputed lookup tables to expose passwords easily.
+
+Check:
+Includes npm init and npm install bcrypt, chooses 10 rounds (between 8 and 12) with a speed-vs-security reason, and covers protecting users in a database breach.
