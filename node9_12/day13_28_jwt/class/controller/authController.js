@@ -47,11 +47,14 @@ export const loginDatas = async (req, res) => {
             return res.status(404).json({msg:"Invalid Password"})
 
         }
-
-        const token =  jwt.sign({id:usersDatas._id.toString(),username:usersDatas.username},process.env.JWT_SECRET,{algorithm:"HS256",expiresIn:"2d"})
+//toekn genertare line*********
+        const token =  jwt.sign({id:usersDatas._id.toString(),
+            username:usersDatas.username},
+            process.env.JWT_SECRET,
+            {algorithm:"HS256",expiresIn:"2d"})
 
         console.log(token);
-
+//this jwt token generate
         res.status(200).json({msg:"Success",usersDatas,token})
         
         

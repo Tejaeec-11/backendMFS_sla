@@ -1,7 +1,8 @@
 import jwt from 'jsonwebtoken'
+
 export const verifyToken = (req,res,next)=>{
 
-    try {
+ try {
         
         // console.log(req.headers.authorization);
 
@@ -32,7 +33,7 @@ export const verifyToken = (req,res,next)=>{
         next()
         
 
-    } catch (error) {
+ } catch (error) {
 
         console.log(error);
 
