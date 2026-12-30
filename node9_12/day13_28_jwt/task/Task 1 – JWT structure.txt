@@ -1,0 +1,8 @@
+Task 1 – JWT structure
+Notes only
+Write these points in your notebook:
+1. Header – contains algorithm and token type.
+2. Payload – contains user information and claims.
+3. Signature – verifies token integrity.
+4. HS256 – HMAC SHA-256 algorithm.
+5. Base64URL – encoding used for header and payload.
